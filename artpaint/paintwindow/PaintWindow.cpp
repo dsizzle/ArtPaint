@@ -716,6 +716,8 @@ PaintWindow::MessageReceived(BMessage* message)
 
 				uint32 translatorType;
 				fSettings.FindUInt32(skTranslatorType, &translatorType);
+				if (translatorType == 0)
+					translatorType = B_JPEG_FORMAT;
 
 				BMessenger panelTarget(this);
 				BMessage message(HS_IMAGE_SAVE_REFS);
