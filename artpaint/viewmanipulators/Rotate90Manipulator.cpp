@@ -29,12 +29,12 @@ Rotate90ClockwiseManipulator::Rotate90ClockwiseManipulator()
 }
 
 
-BBitmap*
-Rotate90ClockwiseManipulator::ManipulateBitmap(BBitmap* original, BStatusBar* status_bar)
+FlexBitmap*
+Rotate90ClockwiseManipulator::ManipulateBitmap(FlexBitmap* original, BStatusBar* status_bar)
 {
 	// create a new bitmap that is as wide as the original is high
 	BRect new_bounds(0, 0, original->Bounds().Height(), original->Bounds().Width());
-	BBitmap* new_bitmap = new BBitmap(new_bounds, B_RGBA32);
+	FlexBitmap* new_bitmap = new FlexBitmap(new_bounds, B_RGBA32);
 
 	// the first row in original becomes the last column in the new one
 	uint32* original_bits = (uint32*)original->Bits();
@@ -68,12 +68,12 @@ Rotate90CounterclockwiseManipulator::Rotate90CounterclockwiseManipulator()
 }
 
 
-BBitmap*
-Rotate90CounterclockwiseManipulator::ManipulateBitmap(BBitmap* original, BStatusBar* status_bar)
+FlexBitmap*
+Rotate90CounterclockwiseManipulator::ManipulateBitmap(FlexBitmap* original, BStatusBar* status_bar)
 {
 	// create a new bitmap that is as wide as the original is high
 	BRect new_bounds(0, 0, original->Bounds().Height(), original->Bounds().Width());
-	BBitmap* new_bitmap = new BBitmap(new_bounds, B_RGBA32);
+	FlexBitmap* new_bitmap = new FlexBitmap(new_bounds, B_RGBA32);
 
 	// the last row in original becomes the last column in the new one
 	uint32* original_bits = (uint32*)original->Bits();

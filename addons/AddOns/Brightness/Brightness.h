@@ -9,6 +9,8 @@
 #ifndef THRESHOLD_H
 #define THRESHOLD_H
 
+
+#include "FlexBitmap.h"
 #include "ManipulatorSettings.h"
 #include "WindowGUIManipulator.h"
 
@@ -48,8 +50,8 @@ public:
 class BrightnessManipulatorView;
 
 class BrightnessManipulator : public WindowGUIManipulator {
-			BBitmap* preview_bitmap;
-			BBitmap* copy_of_the_preview_bitmap;
+			FlexBitmap* preview_bitmap;
+			FlexBitmap* copy_of_the_preview_bitmap;
 
 			int32	lowest_available_quality;
 			int32	highest_available_quality;
@@ -69,8 +71,8 @@ class BrightnessManipulator : public WindowGUIManipulator {
 
 			Selection*	selection;
 
-			BBitmap*	source_bitmap;
-			BBitmap*	target_bitmap;
+			FlexBitmap*	source_bitmap;
+			FlexBitmap*	target_bitmap;
 			BStatusBar*	progress_bar;
 
 			void	start_threads();
@@ -79,13 +81,13 @@ class BrightnessManipulator : public WindowGUIManipulator {
 			int32	thread_function(int32);
 
 public:
-				BrightnessManipulator(BBitmap*);
+				BrightnessManipulator(FlexBitmap*);
 				~BrightnessManipulator();
 
 	int32		PreviewBitmap(bool full_quality = FALSE, BRegion* = NULL);
-	BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*, BStatusBar*);
+	FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*, BStatusBar*);
 	void		Reset();
-	void		SetPreviewBitmap(BBitmap*);
+	void		SetPreviewBitmap(FlexBitmap*);
 	const char*	ReturnHelpString();
 	const char*	ReturnName();
 

@@ -38,14 +38,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new AntiDithererManipulator(bm);
 }
 
 
-AntiDithererManipulator::AntiDithererManipulator(BBitmap* bm)
+AntiDithererManipulator::AntiDithererManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -65,9 +65,9 @@ AntiDithererManipulator::~AntiDithererManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 AntiDithererManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	AntiDithererManipulatorSettings* new_settings = cast_as(set, AntiDithererManipulatorSettings);
 
@@ -85,7 +85,7 @@ AntiDithererManipulator::ManipulateBitmap(
 		target_bitmap = original;
 	} else {
 		source_bitmap = original;
-		target_bitmap = new BBitmap(original->Bounds(), B_RGB32, FALSE);
+		target_bitmap = new FlexBitmap(original->Bounds(), B_RGB32, FALSE);
 	}
 
 	settings = *new_settings;
@@ -111,7 +111,7 @@ AntiDithererManipulator::PreviewBitmap(bool full_quality, BRegion* updated_regio
 
 
 void
-AntiDithererManipulator::SetPreviewBitmap(BBitmap* bm)
+AntiDithererManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (preview_bitmap != bm) {
 		delete copy_of_the_preview_bitmap;

@@ -9,7 +9,10 @@
 #ifndef _POLAR_MAPPER_H
 #define _POLAR_MAPPER_H
 
+
+#include "FlexBitmap.h"
 #include "Manipulator.h"
+
 
 #define MAX_DISPERSION_Y	8
 #define	MAX_DISPERSION_X	8
@@ -18,9 +21,9 @@ class PolarMapper : public Manipulator {
 	Selection*	selection;
 
 public:
-				PolarMapper(BBitmap*);
+				PolarMapper(FlexBitmap*);
 
-	BBitmap*	ManipulateBitmap(BBitmap*, BStatusBar*);
+	FlexBitmap*	ManipulateBitmap(FlexBitmap*, BStatusBar*);
 	const char*	ReturnHelpString();
 	const char*	ReturnName();
 	void		SetSelection(Selection* new_selection)

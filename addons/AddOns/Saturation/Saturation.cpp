@@ -36,14 +36,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new SaturationManipulator(bm);
 }
 
 
-SaturationManipulator::SaturationManipulator(BBitmap* bm)
+SaturationManipulator::SaturationManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -67,9 +67,9 @@ SaturationManipulator::~SaturationManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 SaturationManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	SaturationManipulatorSettings* new_settings = dynamic_cast<SaturationManipulatorSettings*>(set);
 
@@ -87,7 +87,7 @@ SaturationManipulator::ManipulateBitmap(
 		target_bitmap = original;
 	} else {
 		source_bitmap = original;
-		target_bitmap = new BBitmap(original->Bounds(), B_RGB32, FALSE);
+		target_bitmap = new FlexBitmap(original->Bounds(), B_RGB32, FALSE);
 	}
 
 	current_resolution = 1;
@@ -95,7 +95,7 @@ SaturationManipulator::ManipulateBitmap(
 	progress_bar = status_bar;
 
 	delete luminance_image;
-	luminance_image = new BBitmap(source_bitmap->Bounds(), B_CMAP8);
+	luminance_image = new FlexBitmap(source_bitmap->Bounds(), B_CMAP8);
 	CalculateLuminanceImage(source_bitmap);
 
 	start_threads();
@@ -105,7 +105,7 @@ SaturationManipulator::ManipulateBitmap(
 
 
 void
-SaturationManipulator::CalculateLuminanceImage(BBitmap* bitmap)
+SaturationManipulator::CalculateLuminanceImage(FlexBitmap* bitmap)
 {
 	uint8* luminance_bits = (uint8*)luminance_image->Bits();
 	uint32 luminance_bpr = luminance_image->BytesPerRow();
@@ -331,7 +331,7 @@ SaturationManipulator::thread_function(int32 thread_number)
 
 
 void
-SaturationManipulator::SetPreviewBitmap(BBitmap* bm)
+SaturationManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (preview_bitmap != bm) {
 		delete copy_of_the_preview_bitmap;
@@ -340,7 +340,7 @@ SaturationManipulator::SetPreviewBitmap(BBitmap* bm)
 		if (bm != NULL) {
 			preview_bitmap = bm;
 			copy_of_the_preview_bitmap = DuplicateBitmap(bm, 0);
-			luminance_image = new BBitmap(preview_bitmap->Bounds(), B_CMAP8);
+			luminance_image = new FlexBitmap(preview_bitmap->Bounds(), B_CMAP8);
 			CalculateLuminanceImage(preview_bitmap);
 		} else {
 			preview_bitmap = NULL;

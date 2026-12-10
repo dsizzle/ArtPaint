@@ -11,7 +11,9 @@
 #ifndef COLOR_SELECTOR_TOOL_H
 #define COLOR_SELECTOR_TOOL_H
 
+
 #include "DrawingTool.h"
+#include "FlexBitmap.h"
 
 
 #include "CheckBox.h"

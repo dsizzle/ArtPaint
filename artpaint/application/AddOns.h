@@ -11,6 +11,7 @@
 
 
 class BBitmap;
+class FlexBitmap;
 class Manipulator;
 class ManipulatorInformer;
 
@@ -28,7 +29,7 @@ enum add_on_types {
 };
 
 
-extern "C" Manipulator* instantiate_add_on(BBitmap*, ManipulatorInformer*);
+extern "C" Manipulator* instantiate_add_on(FlexBitmap*, ManipulatorInformer*);
 
 
 #endif // ADD_ONS_H

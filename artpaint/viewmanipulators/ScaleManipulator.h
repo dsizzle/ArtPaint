@@ -11,6 +11,8 @@
 #ifndef SCALE_MANIPULATOR_H
 #define SCALE_MANIPULATOR_H
 
+
+#include "FlexBitmap.h"
 #include "ManipulatorSettings.h"
 #include "ScaleUtilities.h"
 #include "Selection.h"
@@ -70,11 +72,11 @@ public:
 
 
 class ScaleManipulator : public WindowGUIManipulator {
-	BBitmap*	ManipulateBitmap(BBitmap* b, BStatusBar* stb)
+	FlexBitmap*	ManipulateBitmap(FlexBitmap* b, BStatusBar* stb)
 	{ return WindowGUIManipulator::ManipulateBitmap(b, stb); }
 
-	BBitmap*	preview_bitmap;
-	BBitmap*	copy_of_the_preview_bitmap;
+	FlexBitmap*	preview_bitmap;
+	FlexBitmap*	copy_of_the_preview_bitmap;
 
 	ScaleManipulatorView		*configuration_view;
 	ScaleManipulatorSettings	*settings;
@@ -105,10 +107,10 @@ class ScaleManipulator : public WindowGUIManipulator {
 	interpolation_type	method;
 
 public:
-				ScaleManipulator(BBitmap*);
+				ScaleManipulator(FlexBitmap*);
 				~ScaleManipulator();
 
-	BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap *original,
+	FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap *original,
 					BStatusBar*);
 	int32		PreviewBitmap(bool, BRegion* = NULL);
 
@@ -120,7 +122,7 @@ public:
 
 	BView*		MakeConfigurationView(const BMessenger& target);
 	void		Reset();
-	void		SetPreviewBitmap(BBitmap*);
+	void		SetPreviewBitmap(FlexBitmap*);
 
 	const char*	ReturnHelpString();
 	const char*	ReturnName();

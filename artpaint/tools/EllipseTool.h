@@ -11,7 +11,9 @@
 #ifndef ELLIPSE_TOOL_H
 #define ELLIPSE_TOOL_H
 
+
 #include "DrawingTool.h"
+#include "FlexBitmap.h"
 #include "ToolEventAdapter.h"
 
 

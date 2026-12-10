@@ -9,6 +9,8 @@
 #ifndef TRANSPARENCY_MANIPULATOR_H
 #define TRANSPARENCY_MANIPULATOR_H
 
+
+#include "FlexBitmap.h"
 #include "ImageAdapter.h"
 #include "ManipulatorSettings.h"
 #include "UtilityClasses.h"
@@ -33,11 +35,11 @@ class TransparencyManipulatorView;
 
 
 class TransparencyManipulator : public WindowGUIManipulator, public ImageAdapter {
-		BBitmap*	ManipulateBitmap(BBitmap* b, BStatusBar* stb)
+		FlexBitmap*	ManipulateBitmap(FlexBitmap* b, BStatusBar* stb)
 						{ return WindowGUIManipulator::ManipulateBitmap(b, stb); }
 
-		BBitmap*	preview_bitmap;
-		BBitmap*	copy_of_the_preview_bitmap;
+		FlexBitmap*	preview_bitmap;
+		FlexBitmap*	copy_of_the_preview_bitmap;
 
 		Layer*		preview_layer;
 
@@ -55,15 +57,15 @@ class TransparencyManipulator : public WindowGUIManipulator, public ImageAdapter
 		Selection*	selection;
 
 public:
-					TransparencyManipulator(BBitmap*);
+					TransparencyManipulator(FlexBitmap*);
 					~TransparencyManipulator();
 
-		BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*, BStatusBar*);
+		FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*, BStatusBar*);
 		int32		PreviewBitmap(bool full_quality = FALSE, BRegion* updated_region = NULL);
 		BView*		MakeConfigurationView(const BMessenger& target);
 
 		void		Reset();
-		void		SetPreviewBitmap(BBitmap*);
+		void		SetPreviewBitmap(FlexBitmap*);
 
 		const char*	ReturnHelpString();
 		const char*	ReturnName();

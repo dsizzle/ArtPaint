@@ -34,8 +34,8 @@ HorizFlipManipulator::HorizFlipManipulator()
 }
 
 
-BBitmap*
-HorizFlipManipulator::ManipulateBitmap(BBitmap* original, BStatusBar* status_bar)
+FlexBitmap*
+HorizFlipManipulator::ManipulateBitmap(FlexBitmap* original, BStatusBar* status_bar)
 {
 	BRect bounds = original->Bounds();
 
@@ -162,8 +162,8 @@ VertFlipManipulator::VertFlipManipulator()
 }
 
 
-BBitmap*
-VertFlipManipulator::ManipulateBitmap(BBitmap* original, BStatusBar* status_bar)
+FlexBitmap*
+VertFlipManipulator::ManipulateBitmap(FlexBitmap* original, BStatusBar* status_bar)
 {
 	BRect bounds = original->Bounds();
 

@@ -37,14 +37,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new ContrastManipulator(bm);
 }
 
 
-ContrastManipulator::ContrastManipulator(BBitmap* bm)
+ContrastManipulator::ContrastManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -66,9 +66,9 @@ ContrastManipulator::~ContrastManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 ContrastManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	ContrastManipulatorSettings* new_settings = dynamic_cast<ContrastManipulatorSettings*>(set);
 
@@ -86,7 +86,7 @@ ContrastManipulator::ManipulateBitmap(
 		target_bitmap = original;
 	} else {
 		source_bitmap = original;
-		target_bitmap = new BBitmap(original->Bounds(), B_RGB32, FALSE);
+		target_bitmap = new FlexBitmap(original->Bounds(), B_RGB32, FALSE);
 	}
 
 	current_resolution = 1;
@@ -135,7 +135,7 @@ ContrastManipulator::PreviewBitmap(bool full_quality, BRegion* updated_region)
 
 
 uint8
-ContrastManipulator::CalculateAverageLuminance(BBitmap* bitmap)
+ContrastManipulator::CalculateAverageLuminance(FlexBitmap* bitmap)
 {
 	uint32* bits = (uint32*)bitmap->Bits();
 	uint32 bits_length = bitmap->BitsLength() / 4;
@@ -313,7 +313,7 @@ ContrastManipulator::thread_function(int32 thread_number)
 
 
 void
-ContrastManipulator::SetPreviewBitmap(BBitmap* bm)
+ContrastManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (preview_bitmap != bm) {
 		delete copy_of_the_preview_bitmap;

@@ -12,7 +12,10 @@
 #ifndef PAINT_WINDOW_H
 #define PAINT_WINDOW_H
 
+
+#include "FlexBitmap.h"
 #include "SettingsServer.h"
+
 
 #include <Entry.h>
 #include <Message.h>

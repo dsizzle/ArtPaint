@@ -70,7 +70,7 @@ HairyBrushTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 	while (LastUpdatedRect().IsValid())
 		snooze(50000);
 
-	BBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
+	FlexBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
 	if (!buffer)
 		return NULL;
 

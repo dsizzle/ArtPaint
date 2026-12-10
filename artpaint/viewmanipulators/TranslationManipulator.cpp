@@ -36,7 +36,7 @@
 using ArtPaint::Interface::NumberControl;
 
 
-TranslationManipulator::TranslationManipulator(BBitmap* bm)
+TranslationManipulator::TranslationManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	copy_of_the_preview_bitmap(NULL),
@@ -105,9 +105,9 @@ TranslationManipulator::MouseDown(BPoint point, uint32, BView*, bool first)
 }
 
 
-BBitmap*
+FlexBitmap*
 TranslationManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	TranslationManipulatorSettings* new_settings = cast_as(set, TranslationManipulatorSettings);
 
@@ -130,11 +130,11 @@ TranslationManipulator::ManipulateBitmap(
 	if ((new_settings->x_translation == 0) && (new_settings->y_translation == 0))
 		return NULL;
 
-	BBitmap* new_bitmap;
+	FlexBitmap* new_bitmap;
 	if (original != preview_bitmap) {
 		original->Lock();
 		BRect bitmap_frame = original->Bounds();
-		new_bitmap = new BBitmap(bitmap_frame, B_RGB_32_BIT);
+		new_bitmap = new FlexBitmap(bitmap_frame, B_RGB_32_BIT);
 		original->Unlock();
 		if (new_bitmap->IsValid() == FALSE)
 			throw std::bad_alloc();
@@ -547,7 +547,7 @@ TranslationManipulator::Reset()
 
 
 void
-TranslationManipulator::SetPreviewBitmap(BBitmap* bm)
+TranslationManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	delete copy_of_the_preview_bitmap;
 	preview_bitmap = bm;

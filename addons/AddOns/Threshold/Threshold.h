@@ -9,10 +9,13 @@
 #ifndef THRESHOLD_H
 #define THRESHOLD_H
 
+
+#include "FlexBitmap.h"
 #include "ManipulatorInformer.h"
 #include "ManipulatorSettings.h"
 #include "WindowGUIManipulator.h"
 #include "ThresholdView.h"
+
 
 class	ThresholdManipulatorSettings : public ManipulatorSettings {
 public:
@@ -51,8 +54,8 @@ public:
 class ThresholdManipulatorView;
 
 class ThresholdManipulator : public WindowGUIManipulator {
-			BBitmap	*preview_bitmap;
-			BBitmap	*copy_of_the_preview_bitmap;
+			FlexBitmap	*preview_bitmap;
+			FlexBitmap	*copy_of_the_preview_bitmap;
 
 			int32	lowest_available_quality;
 			int32	highest_available_quality;
@@ -72,8 +75,8 @@ class ThresholdManipulator : public WindowGUIManipulator {
 
 			Selection*	selection;
 
-			BBitmap*	source_bitmap;
-			BBitmap*	target_bitmap;
+			FlexBitmap*	source_bitmap;
+			FlexBitmap*	target_bitmap;
 			BStatusBar*	progress_bar;
 
 			void		start_threads();
@@ -85,14 +88,14 @@ class ThresholdManipulator : public WindowGUIManipulator {
 			rgb_color	dark_color;
 
 public:
-						ThresholdManipulator(BBitmap*, ManipulatorInformer*);
+						ThresholdManipulator(FlexBitmap*, ManipulatorInformer*);
 						~ThresholdManipulator();
 
 			void		MouseDown(BPoint, uint32 buttons, BView*, bool);
 			int32		PreviewBitmap(bool full_quality = FALSE, BRegion* = NULL);
-			BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*, BStatusBar*);
+			FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*, BStatusBar*);
 			void		Reset();
-			void		SetPreviewBitmap(BBitmap*);
+			void		SetPreviewBitmap(FlexBitmap*);
 			const char*	ReturnHelpString();
 			const char*	ReturnName();
 
@@ -128,7 +131,7 @@ public:
 	void	AttachedToWindow();
 	void	MessageReceived(BMessage*);
 	void	ChangeSettings(ManipulatorSettings*);
-	void	SetBitmap(BBitmap*);
+	void	SetBitmap(FlexBitmap*);
 };
 
 #endif

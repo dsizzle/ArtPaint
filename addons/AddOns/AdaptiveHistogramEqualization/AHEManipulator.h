@@ -9,16 +9,18 @@
 #ifndef _AHE_MANIPULATOR_H
 #define _AHE_MANIPULATOR_H
 
+#include "FlexBitmap.h"
 #include "Manipulator.h"
 
+
 class AHEManipulator : public Manipulator {
-	BBitmap*	target_bitmap;
+	FlexBitmap*	target_bitmap;
 	Selection*	selection;
 
 public:
-				AHEManipulator(BBitmap*);
+				AHEManipulator(FlexBitmap*);
 
-	BBitmap*	ManipulateBitmap(BBitmap*, BStatusBar*);
+	FlexBitmap*	ManipulateBitmap(FlexBitmap*, BStatusBar*);
 	const char*	ReturnHelpString();
 	const char*	ReturnName();
 

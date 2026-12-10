@@ -734,7 +734,7 @@ ImageView::MessageReceived(BMessage* message)
 			if (other_layer == NULL)
 				other_layer = the_image->ReturnActiveLayer();
 			try {
-				the_image->AddLayer(NULL, other_layer, message->what == HS_ADD_LAYER_FRONT);
+				the_image->AddLayer((FlexBitmap*)NULL, other_layer, message->what == HS_ADD_LAYER_FRONT);
 				LayerWindow::ActiveWindowChanged(
 					Window(), the_image->LayerList(), the_image->ReturnThumbnailImage());
 				ActiveLayerChanged();
@@ -777,7 +777,7 @@ ImageView::MessageReceived(BMessage* message)
 				BBitmap* to_be_copied;
 				if (message->FindPointer("layer_bitmap", (void**)&to_be_copied) == B_OK) {
 					try {
-						BBitmap* new_bitmap = new BBitmap(to_be_copied);
+						FlexBitmap* new_bitmap = new FlexBitmap(to_be_copied);
 						if (the_image->AddLayer(new_bitmap, NULL, TRUE) != NULL) {
 							Invalidate();
 							LayerWindow::ActiveWindowChanged(Window(), the_image->LayerList(),
@@ -857,8 +857,8 @@ ImageView::MessageReceived(BMessage* message)
 		case HS_SELECT_LAYER_PIXELS:
 		{
 			if (!fManipulator) {
-				BBitmap* layerBitmap = the_image->ReturnActiveBitmap();
-				BBitmap* selection_map = BitmapUtilities::ConvertToMask(layerBitmap, 0xFF);
+				FlexBitmap* layerBitmap = the_image->ReturnActiveBitmap();
+				BBitmap* selection_map = BitmapUtilities::ConvertToMask(layerBitmap->Bitmap(), 0xFF);
 				selection->AddSelection(selection_map, true);
 				if (!(undo_queue->ReturnSelectionMap() == selection->ReturnSelectionMap())) {
 					UndoEvent* new_event =
@@ -1001,8 +1001,10 @@ ImageView::MessageReceived(BMessage* message)
 						// and only after that open the GUI for the manipulator.
 						if (manipulated_layers == HS_MANIPULATE_CURRENT_LAYER) {
 							gui_manipulator->SetPreviewBitmap(the_image->ReturnActiveBitmap());
-						} else
-							gui_manipulator->SetPreviewBitmap(the_image->ReturnRenderedImage());
+						} else {
+							FlexBitmap* previewBitmap = new FlexBitmap(the_image->ReturnRenderedImage());
+							gui_manipulator->SetPreviewBitmap(previewBitmap);
+						}
 
 						// StatusBarGUIManipulator* status_bar_gui_manipulator =
 						//	cast_as(gui_manipulator, StatusBarGUIManipulator);
@@ -2104,8 +2106,8 @@ ImageView::ManipulatorFinisherThread()
 		} else {
 			if (manipulated_layers == HS_MANIPULATE_CURRENT_LAYER) {
 				Layer* the_layer = the_image->ReturnActiveLayer();
-				BBitmap* buffer = the_layer->Bitmap();
-				BBitmap* new_buffer = NULL;
+				FlexBitmap* buffer = the_layer->Bitmap();
+				FlexBitmap* new_buffer = NULL;
 				if (gui_manipulator != NULL) {
 					ManipulatorSettings* settings = gui_manipulator->ReturnSettings();
 
@@ -2162,8 +2164,8 @@ ImageView::ManipulatorFinisherThread()
 					}
 
 					Layer* the_layer = static_cast<Layer*>(layer_list->ItemAt(i));
-					BBitmap* buffer = the_layer->Bitmap();
-					BBitmap* new_buffer;
+					FlexBitmap* buffer = the_layer->Bitmap();
+					FlexBitmap* new_buffer;
 					if (gui_manipulator != NULL) {
 						ManipulatorSettings* settings = gui_manipulator->ReturnSettings();
 						new_buffer
@@ -2427,12 +2429,13 @@ status_t
 ImageView::DoCopyOrCut(int32 layers, bool cut)
 {
 	if (acquire_sem_etc(action_semaphore, 1, B_TIMEOUT, 0) == B_OK) {
-		BBitmap* buffer;
+		FlexBitmap* buffer;
 		bool ok_to_archive = TRUE;
 		if (layers == HS_MANIPULATE_CURRENT_LAYER)
 			buffer = the_image->ReturnActiveBitmap();
-		else
-			buffer = the_image->ReturnRenderedImage();
+		else {
+			buffer = new FlexBitmap(the_image->ReturnRenderedImage());
+		}
 		BMessage* bitmap_archive = new BMessage();
 		if (selection->IsEmpty() == TRUE) {
 			if (buffer->Archive(bitmap_archive) != B_OK)
@@ -2518,7 +2521,7 @@ ImageView::DoPaste()
 		BMessage* bitmap_message = new BMessage();
 		if (clipboard_message->FindMessage("image/bitmap", bitmap_message) == B_OK) {
 			if (bitmap_message != NULL) {
-				BBitmap* pasted_bitmap = new BBitmap(bitmap_message);
+				FlexBitmap* pasted_bitmap = new FlexBitmap(bitmap_message);
 				BRect offset;
 				clipboard_message->FindRect("offset", &offset);
 				delete bitmap_message;

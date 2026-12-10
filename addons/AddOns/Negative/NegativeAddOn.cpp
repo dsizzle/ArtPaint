@@ -34,14 +34,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new NegativeAddOnManipulator(bm);
 }
 
 
-NegativeAddOnManipulator::NegativeAddOnManipulator(BBitmap*)
+NegativeAddOnManipulator::NegativeAddOnManipulator(FlexBitmap*)
 	:
 	Manipulator(),
 	selection(NULL)
@@ -49,8 +49,8 @@ NegativeAddOnManipulator::NegativeAddOnManipulator(BBitmap*)
 }
 
 
-BBitmap*
-NegativeAddOnManipulator::ManipulateBitmap(BBitmap* original, BStatusBar* status_bar)
+FlexBitmap*
+NegativeAddOnManipulator::ManipulateBitmap(FlexBitmap* original, BStatusBar* status_bar)
 {
 	BMessage progress_message = BMessage(B_UPDATE_STATUS_BAR);
 	progress_message.AddFloat("delta", 0.0);

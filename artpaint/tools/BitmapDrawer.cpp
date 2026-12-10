@@ -18,7 +18,7 @@
 #include "Selection.h"
 
 
-BitmapDrawer::BitmapDrawer(BBitmap* bitmap)
+BitmapDrawer::BitmapDrawer(FlexBitmap* bitmap)
 {
 	bitmap_bounds = bitmap->Bounds();
 
@@ -415,7 +415,7 @@ BitmapDrawer::_FillShearedColumn(int32 x, int32 y, int32 dx, int32 dy0,
 // This function is quite useless unless we want draw a rectangular bitmap such that the data
 // reaches borders at every position and it is binary data.
 status_t
-BitmapDrawer::DrawBitmap(BBitmap* bitmap, BRect bounds, BRect exclude, bool)
+BitmapDrawer::DrawBitmap(FlexBitmap* bitmap, BRect bounds, BRect exclude, bool)
 {
 	// The exclude rect should be the same size as bounds but with a different offset.
 	// This will copy a bitmap to the actual bitmap

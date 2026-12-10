@@ -45,7 +45,7 @@
 using ArtPaint::Interface::NumberControl;
 
 
-ScaleManipulator::ScaleManipulator(BBitmap* bm)
+ScaleManipulator::ScaleManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL),
@@ -86,9 +86,9 @@ ScaleManipulator::~ScaleManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 ScaleManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	ScaleManipulatorSettings* new_settings = dynamic_cast<ScaleManipulatorSettings*>(set);
 	if (new_settings == NULL)
@@ -97,7 +97,7 @@ ScaleManipulator::ManipulateBitmap(
 	if (transform_selection_only == true)
 		return NULL;
 
-	BBitmap* final_bitmap = NULL;
+	FlexBitmap* final_bitmap = NULL;
 
 	BRect bounds = original->Bounds();
 	BRect orig_bounds = original->Bounds();
@@ -127,7 +127,7 @@ ScaleManipulator::ManipulateBitmap(
 			// copy non-selected data to result bitmap
 
 			final_bitmap
-				= new BBitmap(BRect(0, 0, orig_bounds.Width(), orig_bounds.Height()), B_RGBA32);
+				= new FlexBitmap(BRect(0, 0, orig_bounds.Width(), orig_bounds.Height()), B_RGBA32);
 			target_bits = (uint32*)final_bitmap->Bits();
 			uint32 target_bpr = final_bitmap->BytesPerRow() / 4;
 			source_bits = (uint32*)original->Bits();
@@ -180,20 +180,20 @@ ScaleManipulator::ManipulateBitmap(
 	if (new_width == starting_width && new_height == starting_height) {
 		if (final_bitmap != NULL)
 			delete final_bitmap;
-		final_bitmap = new BBitmap(preview_bitmap);
+		final_bitmap = new FlexBitmap(preview_bitmap);
 		return final_bitmap;
 	}
 
 	BMessage progress_message = BMessage(B_UPDATE_STATUS_BAR);
 	progress_message.AddFloat("delta", 0.0);
 
-	BBitmap* scale_x_bitmap = NULL;
-	BBitmap* scale_y_bitmap = NULL;
+	FlexBitmap* scale_x_bitmap = NULL;
+	FlexBitmap* scale_y_bitmap = NULL;
 
 	if (new_width != starting_width) {
 		float bitmapWidth = new_width;
 		float bitmapHeight = starting_height;
-		scale_x_bitmap = new BBitmap(BRect(0, 0, bitmapWidth, bitmapHeight), B_RGBA32);
+		scale_x_bitmap = new FlexBitmap(BRect(0, 0, bitmapWidth, bitmapHeight), B_RGBA32);
 		if (scale_x_bitmap->IsValid() == FALSE)
 			throw std::bad_alloc();
 
@@ -210,7 +210,7 @@ ScaleManipulator::ManipulateBitmap(
 
 		if (diff != 1) {
 			ScaleUtilities::ScaleHorizontally(target_bpr, starting_height,
-				BPoint(original_left, original_top), original, scale_x_bitmap, diff, method);
+				BPoint(original_left, original_top), original->Bitmap(), scale_x_bitmap->Bitmap(), diff, method);
 		} else {
 			for (int32 y = 0; y <= starting_height; y++) {
 				uint32* src_bits = source_bits + y * source_bpr;
@@ -233,7 +233,7 @@ ScaleManipulator::ManipulateBitmap(
 		float bitmapWidth = new_width;
 		float bitmapHeight = new_height;
 
-		scale_y_bitmap = new BBitmap(BRect(0, 0, bitmapWidth, bitmapHeight), B_RGBA32);
+		scale_y_bitmap = new FlexBitmap(BRect(0, 0, bitmapWidth, bitmapHeight), B_RGBA32);
 		if (scale_y_bitmap->IsValid() == FALSE)
 			throw std::bad_alloc();
 
@@ -257,7 +257,7 @@ ScaleManipulator::ManipulateBitmap(
 		float diff = (starting_height - 1) / new_height;
 		if (diff != 1) {
 			ScaleUtilities::ScaleVertically(new_width, new_height, BPoint(left, top),
-				scale_x_bitmap, scale_y_bitmap, diff, method);
+				scale_x_bitmap->Bitmap(), scale_y_bitmap->Bitmap(), diff, method);
 		} else {
 			for (int32 y = 0; y < bottom; y++) {
 				for (int32 x = 0; x <= target_bpr; x++) {
@@ -291,7 +291,7 @@ ScaleManipulator::ManipulateBitmap(
 	}
 
 	if (final_bitmap == NULL && final_bounds.IsValid()) {
-		final_bitmap = new BBitmap(final_bounds, B_RGBA32);
+		final_bitmap = new FlexBitmap(final_bounds, B_RGBA32);
 
 		target_bits = (uint32*)final_bitmap->Bits();
 		uint32 target_bpr = final_bitmap->BytesPerRow() / 4;
@@ -884,7 +884,7 @@ ScaleManipulator::Reset()
 
 
 void
-ScaleManipulator::SetPreviewBitmap(BBitmap* bitmap)
+ScaleManipulator::SetPreviewBitmap(FlexBitmap* bitmap)
 {
 	if (bitmap) {
 		original_left = bitmap->Bounds().left;

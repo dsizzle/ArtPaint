@@ -11,7 +11,9 @@
 #ifndef STRAIGHT_LINE_TOOL_H
 #define STRAIGHT_LINE_TOOL_H
 
+
 #include "DrawingTool.h"
+#include "FlexBitmap.h"
 #include "ToolEventAdapter.h"
 
 

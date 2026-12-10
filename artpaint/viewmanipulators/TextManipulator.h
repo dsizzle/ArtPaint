@@ -11,7 +11,9 @@
 #ifndef TEXT_MANIPULATOR_H
 #define TEXT_MANIPULATOR_H
 
+
 #include "ColorView.h"
+#include "FlexBitmap.h"
 #include "ManipulatorSettings.h"
 #include "PaletteWindowClient.h"
 #include "WindowGUIManipulator.h"
@@ -57,11 +59,11 @@ public:
 
 
 class TextManipulator : public WindowGUIManipulator {
-			BBitmap*	ManipulateBitmap(BBitmap* b, BStatusBar* stb)
+			FlexBitmap*	ManipulateBitmap(FlexBitmap* b, BStatusBar* stb)
 							{ return WindowGUIManipulator::ManipulateBitmap(b, stb); }
 
-			BBitmap*	preview_bitmap;
-			BBitmap*	copy_of_the_preview_bitmap;
+			FlexBitmap*	preview_bitmap;
+			FlexBitmap*	copy_of_the_preview_bitmap;
 
 			BRegion		previously_updated_region;
 
@@ -77,10 +79,10 @@ class TextManipulator : public WindowGUIManipulator {
 			Selection*	selection;
 
 public:
-						TextManipulator(BBitmap*);
+						TextManipulator(FlexBitmap*);
 						~TextManipulator();
 
-			BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*, BStatusBar*);
+			FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*, BStatusBar*);
 			int32		PreviewBitmap(bool full_quality = FALSE,
 							BRegion* updated_region = NULL);
 			BView*		MakeConfigurationView(const BMessenger& target);
@@ -88,7 +90,7 @@ public:
 			void		MouseDown(BPoint,uint32,BView*, bool);
 			BRegion		Draw(BView*, float);
 			void		Reset();
-			void		SetPreviewBitmap(BBitmap*);
+			void		SetPreviewBitmap(FlexBitmap*);
 			const char*	ReturnHelpString();
 			const char*	ReturnName();
 

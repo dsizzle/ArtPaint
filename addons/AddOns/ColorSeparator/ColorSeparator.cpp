@@ -42,14 +42,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new ColorSeparatorManipulator(bm);
 }
 
 
-ColorSeparatorManipulator::ColorSeparatorManipulator(BBitmap* bm)
+ColorSeparatorManipulator::ColorSeparatorManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -69,9 +69,9 @@ ColorSeparatorManipulator::~ColorSeparatorManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 ColorSeparatorManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	ColorSeparatorManipulatorSettings* new_settings
 		= cast_as(set, ColorSeparatorManipulatorSettings);
@@ -90,7 +90,7 @@ ColorSeparatorManipulator::ManipulateBitmap(
 		target_bitmap = original;
 	} else {
 		source_bitmap = original;
-		target_bitmap = new BBitmap(original->Bounds(), B_RGB32, FALSE);
+		target_bitmap = new FlexBitmap(original->Bounds(), B_RGB32, FALSE);
 	}
 
 	settings = *new_settings;
@@ -116,7 +116,7 @@ ColorSeparatorManipulator::PreviewBitmap(bool full_quality, BRegion* updated_reg
 
 
 void
-ColorSeparatorManipulator::SetPreviewBitmap(BBitmap* bm)
+ColorSeparatorManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (preview_bitmap != bm) {
 		delete copy_of_the_preview_bitmap;

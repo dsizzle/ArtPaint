@@ -9,15 +9,18 @@
 #ifndef NEGATIVE_ADD_ON_H
 #define NEGATIVE_ADD_ON_H
 
+
+#include "FlexBitmap.h"
 #include "Manipulator.h"
+
 
 class NegativeAddOnManipulator : public Manipulator {
 	Selection*	selection;
 
 public:
-				NegativeAddOnManipulator(BBitmap*);
+				NegativeAddOnManipulator(FlexBitmap*);
 
-	BBitmap*	ManipulateBitmap(BBitmap*, BStatusBar*);
+	FlexBitmap*	ManipulateBitmap(FlexBitmap*, BStatusBar*);
 	const char*	ReturnHelpString();
 	const char*	ReturnName();
 	void		SetSelection(Selection* new_selection)

@@ -53,6 +53,7 @@ artpaint/controls/LABColorControl.cpp artpaint/controls/ColorSlider.cpp artpaint
 artpaint/layers/LayerView.cpp artpaint/layers/LayerWindow.cpp artpaint/paintwindow/BackgroundView.cpp artpaint/paintwindow/Image.cpp \
 artpaint/paintwindow/ImageUpdater.cpp artpaint/paintwindow/ImageView.cpp artpaint/paintwindow/MagnificationView.cpp \
 artpaint/paintwindow/PaintWindow.cpp artpaint/paintwindow/PaintWindowMenuItem.cpp artpaint/paintwindow/StatusView.cpp \
+artpaint/paintwindow/FlexBitmap.cpp \
 artpaint/tools/AirBrushTool.cpp artpaint/tools/BitmapDrawer.cpp artpaint/tools/BlurTool.cpp artpaint/tools/Brush.cpp artpaint/tools/BrushEditor.cpp \
 artpaint/tools/BrushTool.cpp artpaint/tools/ColorSelectorTool.cpp artpaint/tools/CoordinateQueue.cpp artpaint/tools/CoordinateReader.cpp \
 artpaint/tools/DrawingTool.cpp artpaint/tools/EllipseTool.cpp artpaint/tools/EraserTool.cpp artpaint/tools/FillTool.cpp artpaint/tools/FreeLineTool.cpp \

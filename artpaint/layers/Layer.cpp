@@ -32,7 +32,7 @@
 
 
 Layer::Layer(
-	BRect frame, int32 id, ImageView* imageView, layer_type type, BBitmap* bitmap, BRect* offset)
+	BRect frame, int32 id, ImageView* imageView, layer_type type, FlexBitmap* bitmap, BRect* offset)
 	:
 	fLayerData(NULL),
 	fLayerPreview(NULL),
@@ -65,7 +65,7 @@ Layer::Layer(
 			sourceRect.bottom +=  offset->top;
 		}
 
-		fLayerData = new BBitmap(BRect(frame.LeftTop(),
+		fLayerData = new FlexBitmap(BRect(frame.LeftTop(),
 			BPoint(max_c(frame.right, sourceRect.right),
 			 max_c(frame.bottom, sourceRect.bottom))), B_RGBA32);
 
@@ -288,10 +288,9 @@ Layer::calc_mini_image()
 
 
 void
-Layer::ChangeBitmap(BBitmap* newBitmap)
+Layer::ChangeBitmap(FlexBitmap* newBitmap)
 {
-	delete fLayerData;
-	fLayerData = newBitmap;
+	fLayerData->SetBitmap(newBitmap);
 }
 
 
@@ -540,8 +539,8 @@ Layer::readLayer(BFile& file, ImageView* imageView, int32 new_id, bool is_little
 	}
 
 	// blit temporary/uncompressed bitmap into layer bitmap
-	BBitmap* layerBitmap = layer->Bitmap();
-	uint32* dstBits = (uint32*)layerBitmap->Bits();
+	FlexBitmap* layerBitmap = layer->Bitmap();
+	uint32* dstBits = (uint32*)layerBitmap->RawBits();
 	uint32 dstBpr = layerBitmap->BytesPerRow() / 4;
 	
 	uint32* srcBits = (uint32*)tmpBitmap->Bits();
@@ -550,7 +549,9 @@ Layer::readLayer(BFile& file, ImageView* imageView, int32 new_id, bool is_little
 	for (int32 y = 0; y < height; ++y) 
 		for (int32 x = 0; x < width; ++x) 
 			*(dstBits + x + y * dstBpr) = *(srcBits + x + y * srcBpr);
-			
+	
+	layerBitmap->SetOffset(0, 0);
+	
 	// Before returning calculate the layer's miniature image.
 	layer->calc_mini_image();
 

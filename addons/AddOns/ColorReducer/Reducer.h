@@ -9,6 +9,8 @@
 #ifndef THRESHOLD_H
 #define THRESHOLD_H
 
+
+#include "FlexBitmap.h"
 #include "ManipulatorSettings.h"
 #include "WindowGUIManipulator.h"
 
@@ -69,27 +71,27 @@ public:
 class ReducerManipulatorView;
 
 class ReducerManipulator : public WindowGUIManipulator {
-	BBitmap*	preview_bitmap;
-	BBitmap*	copy_of_the_preview_bitmap;
+	FlexBitmap*	preview_bitmap;
+	FlexBitmap*	copy_of_the_preview_bitmap;
 
 	ReducerManipulatorSettings	settings;
 	ReducerManipulatorSettings	previous_settings;
 
 	ReducerManipulatorView*		config_view;
 
-	void		do_dither(BBitmap*, BBitmap*, const rgb_color* palette, int palette_size,
+	void		do_dither(FlexBitmap*, FlexBitmap*, const rgb_color* palette, int palette_size,
 					int32 dither_mode);
 
 	Selection*	selection;
 
 public:
-				ReducerManipulator(BBitmap*);
+				ReducerManipulator(FlexBitmap*);
 				~ReducerManipulator();
 
 	int32		PreviewBitmap(bool full_quality = FALSE, BRegion* = NULL);
-	BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*, BStatusBar*);
+	FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*, BStatusBar*);
 	void		Reset();
-	void		SetPreviewBitmap(BBitmap*);
+	void		SetPreviewBitmap(FlexBitmap*);
 	const char*	ReturnHelpString();
 	const char*	ReturnName();
 

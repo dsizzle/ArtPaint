@@ -72,7 +72,7 @@ BlurTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 	BPoint prev_point;
 	bool prev_use_brush = false;
 	BWindow* window = view->Window();
-	BBitmap* bitmap = view->ReturnImage()->ReturnActiveBitmap();
+	FlexBitmap* bitmap = view->ReturnImage()->ReturnActiveBitmap();
 	BitmapDrawer* drawer = new BitmapDrawer(bitmap);
 
 	ToolScript* the_script
@@ -111,7 +111,7 @@ BlurTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 	}
 
 	// this is the bitmap where the blurred image will be first made
-	BBitmap* blurred = new BBitmap(BRect(0, 0, width + 1, height + 1), B_RGB_32_BIT);
+	FlexBitmap* blurred = new FlexBitmap(BRect(0, 0, width + 1, height + 1), B_RGB_32_BIT);
 	int32* blurred_bits;
 	int32 blurred_bpr = blurred->BytesPerRow() / 4;
 
@@ -147,7 +147,7 @@ BlurTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 					half_width = (width - 1) / 2;
 					half_height = (height - 1) / 2;
 				}
-				blurred = new BBitmap(BRect(0, 0, width + 1, height + 1), B_RGB_32_BIT);
+				blurred = new FlexBitmap(BRect(0, 0, width + 1, height + 1), B_RGB_32_BIT);
 				previous_width = width;
 				previous_height = height;
 				prev_use_brush = true;

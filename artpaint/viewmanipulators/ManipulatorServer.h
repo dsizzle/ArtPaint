@@ -11,6 +11,7 @@
 #ifndef MANIPULATOR_SERVER_H
 #define MANIPULATOR_SERVER_H
 
+#include "FlexBitmap.h"
 #include "Manipulator.h"
 
 #include <Locker.h>

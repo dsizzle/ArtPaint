@@ -331,7 +331,7 @@ Image::SetImageSize()
 
 
 Layer*
-Image::AddLayer(BBitmap* bitmap, Layer* next_layer, bool add_to_front,
+Image::AddLayer(FlexBitmap* bitmap, Layer* next_layer, bool add_to_front,
 	float layer_transparency_coefficient, BRect* offset)
 {
 	bool create_layer = TRUE;
@@ -422,6 +422,16 @@ Image::AddLayer(BBitmap* bitmap, Layer* next_layer, bool add_to_front,
 	}
 
 	return new_layer;
+}
+
+
+Layer*
+Image::AddLayer(BBitmap* bitmap, Layer* next_layer, bool add_to_front,
+	float layer_transparency_coefficient, BRect* offset)
+{
+	FlexBitmap* layer_bitmap = new FlexBitmap(bitmap);
+	
+	return AddLayer(layer_bitmap, next_layer, add_to_front, layer_transparency_coefficient, offset);
 }
 
 
@@ -523,7 +533,7 @@ bool
 Image::DuplicateLayer(Layer* duplicated_layer, int32)
 {
 	if (duplicated_layer != NULL) {
-		BBitmap* new_bitmap = new BBitmap(duplicated_layer->Bitmap());
+		FlexBitmap* new_bitmap = new FlexBitmap(duplicated_layer->Bitmap());
 		AddLayer(new_bitmap, duplicated_layer, TRUE, duplicated_layer->GetTransparency());
 
 		return TRUE;
@@ -722,6 +732,14 @@ Image::ReturnUpperLayer(Layer* l)
 
 
 status_t
+Image::InsertLayer(FlexBitmap* layer_bitmap)
+{
+	AddLayer(layer_bitmap, NULL, TRUE);
+	return B_OK;
+}
+
+
+status_t
 Image::InsertLayer(BBitmap* layer_bitmap)
 {
 	AddLayer(layer_bitmap, NULL, TRUE);
@@ -748,7 +766,7 @@ Image::UpdateImageStructure(UndoEvent* event)
 		Layer* layer = layer_id_list[layer_id];
 		BRect a_rect;
 		if (layer != NULL) {
-			BBitmap* bitmap = actions[i]->ApplyUndo(layer->Bitmap(), a_rect);
+			FlexBitmap* bitmap = actions[i]->ApplyUndo(layer->Bitmap(), a_rect);
 			if (bitmap == NULL) {
 				// The layer should be deleted
 				if (layer == current_layer)
@@ -770,7 +788,7 @@ Image::UpdateImageStructure(UndoEvent* event)
 			}
 		} else {
 			// We should add a layer
-			BBitmap* bitmap = actions[i]->ApplyUndo(NULL, a_rect);
+			FlexBitmap* bitmap = actions[i]->ApplyUndo(NULL, a_rect);
 			if (bitmap != NULL) {
 				layer_id_list[layer_id]
 					= new Layer(bitmap->Bounds(), layer_id, image_view, HS_NORMAL_LAYER, bitmap);
@@ -843,7 +861,7 @@ Image::ReturnRenderedImage()
 }
 
 
-BBitmap*
+FlexBitmap*
 Image::ReturnActiveBitmap()
 {
 	return ((Layer*)layer_list->ItemAt(current_layer_index))->Bitmap();

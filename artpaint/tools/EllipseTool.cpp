@@ -71,19 +71,19 @@ EllipseTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 	if (the_script == NULL) {
 		return NULL;
 	}
-	BBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
+	FlexBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
 	if (buffer == NULL) {
 		delete the_script;
 
 		return NULL;
 	}
-	BBitmap* srcBuffer = new (std::nothrow) BBitmap(buffer);
+	FlexBitmap* srcBuffer = new (std::nothrow) FlexBitmap(buffer);
 	if (srcBuffer == NULL) {
 		delete the_script;
 
 		return NULL;
 	}
-	BBitmap* tmpBuffer = new (std::nothrow) BBitmap(buffer);
+	FlexBitmap* tmpBuffer = new (std::nothrow) FlexBitmap(buffer);
 	if (tmpBuffer == NULL) {
 		delete the_script;
 		delete srcBuffer;
@@ -94,7 +94,7 @@ EllipseTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 	clear_color.bytes[3] = 0x00;
 	tmp_draw_color.word = 0xFFFFFFFF;
 
-	BitmapUtilities::ClearBitmap(tmpBuffer, clear_color.word);
+	BitmapUtilities::ClearBitmap(tmpBuffer->Bitmap(), clear_color.word);
 	Selection* selection = view->GetSelection();
 	BitmapDrawer *drawer = new BitmapDrawer(tmpBuffer);
 	ImageUpdater* imageUpdater = new ImageUpdater(view, 2000);
@@ -133,7 +133,7 @@ EllipseTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 		while (buttons) {
 			window->Lock();
 			if (old_rect != new_rect) {
-				BitmapUtilities::ClearBitmap(tmpBuffer, clear_color.word);
+				BitmapUtilities::ClearBitmap(tmpBuffer->Bitmap(), clear_color.word);
 
 				drawer->DrawEllipse(bitmap_rect.InsetByCopy(-half_width, -half_width), tmp_draw_color.word, use_fill,
 					use_anti_aliasing, selection, 0);
@@ -165,7 +165,7 @@ EllipseTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 
 				buffer->Lock();
 				BitmapUtilities::CompositeBitmapOnSource(
-					buffer, srcBuffer, tmpBuffer, updatedRect, src_over_fixed, RGBColorToBGRA(c));
+					buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), updatedRect, src_over_fixed, RGBColorToBGRA(c));
 				buffer->Unlock();
 
 				imageUpdater->AddRect(updatedRect);
@@ -249,7 +249,7 @@ EllipseTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 						eraseRect.left = centroid.x - max_dim;
 						eraseRect.right = centroid.x + max_dim;
 
-						BitmapUtilities::ClearBitmap(tmpBuffer, clear_color.word);
+						BitmapUtilities::ClearBitmap(tmpBuffer->Bitmap(), clear_color.word);
 
 						drawer->DrawEllipse(bitmap_rect.InsetByCopy(-half_width, -half_width), tmp_draw_color.word, use_fill,
 							use_anti_aliasing, selection, new_angle);
@@ -281,7 +281,7 @@ EllipseTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 
 						buffer->Lock();
 						BitmapUtilities::CompositeBitmapOnSource(
-							buffer, srcBuffer, tmpBuffer, updatedRect, src_over_fixed, RGBColorToBGRA(c));
+							buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), updatedRect, src_over_fixed, RGBColorToBGRA(c));
 						buffer->Unlock();
 
 						prev_angle = new_angle;
@@ -341,7 +341,7 @@ EllipseTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 
 		buffer->Lock();
 		BitmapUtilities::CompositeBitmapOnSource(
-			buffer, srcBuffer, tmpBuffer, updatedRect, src_over_fixed, RGBColorToBGRA(c));
+			buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), updatedRect, src_over_fixed, RGBColorToBGRA(c));
 		buffer->Unlock();
 
 		window->Lock();

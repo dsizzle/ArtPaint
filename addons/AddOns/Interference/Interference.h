@@ -16,6 +16,8 @@
 #include <Spinner.h>
 #include <TextControl.h>
 
+
+#include "FlexBitmap.h"
 #include "ManipulatorSettings.h"
 #include "WindowGUIManipulator.h"
 
@@ -74,8 +76,8 @@ class InterferenceManipulatorView;
 
 
 class InterferenceManipulator : public WindowGUIManipulator {
-	BBitmap*	preview_bitmap;
-	BBitmap*	copy_of_the_preview_bitmap;
+	FlexBitmap*	preview_bitmap;
+	FlexBitmap*	copy_of_the_preview_bitmap;
 
 	InterferenceManipulatorSettings	settings;
 	InterferenceManipulatorSettings	previous_settings;
@@ -85,20 +87,20 @@ class InterferenceManipulator : public WindowGUIManipulator {
 
 	ManipulatorInformer*			informer;
 
-	void		MakeInterference(BBitmap*, InterferenceManipulatorSettings*);
+	void		MakeInterference(FlexBitmap*, InterferenceManipulatorSettings*);
 	Selection*	selection;
 
 public:
-				InterferenceManipulator(BBitmap*, ManipulatorInformer*);
+				InterferenceManipulator(FlexBitmap*, ManipulatorInformer*);
 				~InterferenceManipulator();
 
 	void		MouseDown(BPoint,uint32 buttons, BView*, bool);
 	int32		PreviewBitmap(bool full_quality = FALSE,
 					BRegion* = NULL);
-	BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*,
+	FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*,
 					BStatusBar*);
 	void		Reset();
-	void		SetPreviewBitmap(BBitmap*);
+	void		SetPreviewBitmap(FlexBitmap*);
 	const char*	ReturnHelpString();
 	const char*	ReturnName();
 

@@ -77,8 +77,8 @@ BrushTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint viewPoi
 
 	selection = view->GetSelection();
 
-	BBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
-	BBitmap* srcBuffer = new (std::nothrow) BBitmap(buffer);
+	FlexBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
+	FlexBitmap* srcBuffer = new (std::nothrow) FlexBitmap(buffer);
 	if (srcBuffer == NULL) {
 		delete coordinate_reader;
 		delete the_script;
@@ -87,7 +87,7 @@ BrushTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint viewPoi
 
 	BRect bitmap_bounds = buffer->Bounds();
 
-	BBitmap* tmpBuffer = new (std::nothrow) BBitmap(bitmap_bounds, buffer->ColorSpace());
+	FlexBitmap* tmpBuffer = new (std::nothrow) FlexBitmap(bitmap_bounds, buffer->ColorSpace());
 	if (tmpBuffer == NULL) {
 		delete coordinate_reader;
 		delete the_script;
@@ -112,7 +112,7 @@ BrushTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint viewPoi
 	clear_color.word = new_color.word;
 	clear_color.bytes[3] = 0x01;
 
-	BitmapUtilities::ClearBitmap(tmpBuffer, clear_color.word);
+	BitmapUtilities::ClearBitmap(tmpBuffer->Bitmap(), clear_color.word);
 
 	prev_point = last_point = point;
 	BRect updated_rect;
@@ -120,7 +120,7 @@ BrushTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint viewPoi
 	the_script->AddPoint(point);
 
 	if (coordinate_reader->GetPoint(point) == B_OK) {
-		brush->draw(tmpBuffer, BPoint(point.x - brush_width_per_2, point.y - brush_height_per_2),
+		brush->draw(tmpBuffer->Bitmap(), BPoint(point.x - brush_width_per_2, point.y - brush_height_per_2),
 			selection);
 	}
 
@@ -129,7 +129,7 @@ BrushTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint viewPoi
 	SetLastUpdatedRect(updated_rect);
 	buffer->Lock();
 	BitmapUtilities::CompositeBitmapOnSource(
-		buffer, srcBuffer, tmpBuffer, updated_rect, src_over_fixed, new_color.word);
+		buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), updated_rect, src_over_fixed, new_color.word);
 	buffer->Unlock();
 	prev_point = point;
 
@@ -137,7 +137,7 @@ BrushTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint viewPoi
 	imageUpdater->AddRect(updated_rect);
 
 	while (coordinate_reader->GetPoint(point) == B_OK) {
-		brush->draw(tmpBuffer, BPoint(point.x - brush_width_per_2, point.y - brush_height_per_2),
+		brush->draw(tmpBuffer->Bitmap(), BPoint(point.x - brush_width_per_2, point.y - brush_height_per_2),
 			selection);
 		updated_rect = BRect(point.x - brush_width_per_2, point.y - brush_height_per_2,
 			point.x + brush_width_per_2, point.y + brush_height_per_2);
@@ -145,7 +145,7 @@ BrushTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint viewPoi
 		SetLastUpdatedRect(updated_rect | LastUpdatedRect());
 		buffer->Lock();
 		BitmapUtilities::CompositeBitmapOnSource(
-			buffer, srcBuffer, tmpBuffer, updated_rect, src_over_fixed, new_color.word);
+			buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), updated_rect, src_over_fixed, new_color.word);
 		buffer->Unlock();
 		prev_point = point;
 	}

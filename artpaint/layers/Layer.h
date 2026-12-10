@@ -15,6 +15,9 @@
 #include <SupportDefs.h>
 
 
+#include "FlexBitmap.h"
+
+
 class BBitmap;
 class BFile;
 class BRect;
@@ -60,11 +63,11 @@ public:
 								Layer(BRect frame, int32 id,
 									ImageView* imageView,
 									layer_type type = HS_NORMAL_LAYER,
-									BBitmap* bitmap = NULL,
+									FlexBitmap* bitmap = NULL,
 									BRect* offset = NULL);
 								~Layer();
 
-			BBitmap*			Bitmap() const { return fLayerData; }
+			FlexBitmap*			Bitmap() const { return fLayerData; }
 
 			bool				IsVisible() const { return fLayerVisible; }
 			void				SetVisibility(bool visible);
@@ -78,7 +81,7 @@ public:
 			BBitmap*			GetMiniatureImage() const {
 									return fLayerPreview;
 								}
-			void				ChangeBitmap(BBitmap* new_bitmap);
+			void				ChangeBitmap(FlexBitmap* new_bitmap);
 			LayerView*			GetView() const {
 									return fLayerView;
 								}
@@ -134,7 +137,7 @@ public:
 			uint8				GetBlendMode() { return fBlendMode; }
 private:
 			// this bitmap holds the actual image-data of this layer
-			BBitmap*			fLayerData;
+			FlexBitmap*			fLayerData;
 
 			// this bitmap holds the miniature image of layers visible area
 			BBitmap*			fLayerPreview;

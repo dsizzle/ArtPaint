@@ -12,8 +12,10 @@
 #include "ManipulatorInformer.h"
 #include "Selection.h"
 
+
 #include <Bitmap.h>
 #include <Catalog.h>
+
 
 #undef B_TRANSLATION_CONTEXT
 #define B_TRANSLATION_CONTEXT "AddOns_AdaptiveHistoryEqualizer"
@@ -33,14 +35,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new AHEManipulator(bm);
 }
 
 
-AHEManipulator::AHEManipulator(BBitmap*)
+AHEManipulator::AHEManipulator(FlexBitmap*)
 	:
 	Manipulator(),
 	selection(NULL)
@@ -48,13 +50,13 @@ AHEManipulator::AHEManipulator(BBitmap*)
 }
 
 
-BBitmap*
-AHEManipulator::ManipulateBitmap(BBitmap* original, BStatusBar*)
+FlexBitmap*
+AHEManipulator::ManipulateBitmap(FlexBitmap* original, BStatusBar*)
 {
 	// This manipulator assumes a grayscale image
 	ImageProcessingLibrary iplib;
 
-	iplib.grayscale_clahe(original, 16, 5);
+	iplib.grayscale_clahe(original->Bitmap(), 16, 5);
 
 	return original;
 }

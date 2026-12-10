@@ -12,6 +12,7 @@
 #include <MenuItem.h>
 #include <File.h>
 
+#include "FlexBitmap.h"
 #include "ImageView.h"
 #include "UndoEvent.h"
 
@@ -23,7 +24,7 @@ class Selection;
 class UndoQueue {
 	friend class UndoAction;
 
-			BBitmap**	layer_bitmaps;
+			FlexBitmap**	layer_bitmaps;
 			int32		layer_bitmap_count;
 
 			// The events form a doubly linked list.
@@ -63,8 +64,8 @@ public:
 			status_t	RemoveEvent(UndoEvent*);
 			int32		WriteUndoQueue(BFile&);
 
-			BBitmap*	ReturnLayerSpareBitmap(int32 layer_id, BBitmap* layer_bitmap);
-			status_t	ChangeLayerSpareBitmap(int32 layer_id, BBitmap* layer_bitmap);
+			FlexBitmap*	ReturnLayerSpareBitmap(int32 layer_id, FlexBitmap* layer_bitmap);
+			status_t	ChangeLayerSpareBitmap(int32 layer_id, FlexBitmap* layer_bitmap);
 
 			UndoEvent*	Undo();
 			UndoEvent*	Redo();
@@ -77,7 +78,7 @@ public:
 
 			// This function can be used to infor the queue about new layers for example
 			// when loading a project-file.
-			void		RegisterLayer(int32 layer_id ,BBitmap* layer_bitmap);
+			void		RegisterLayer(int32 layer_id, FlexBitmap* layer_bitmap);
 
 
 			SelectionData*	ReturnSelectionData() { return selection_data; }

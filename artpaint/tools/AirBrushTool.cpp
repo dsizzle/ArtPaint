@@ -82,13 +82,13 @@ AirBrushTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 	reading_coordinates = true;
 
 	BPoint prev_point;
-	BBitmap* bitmap = view->ReturnImage()->ReturnActiveBitmap();
-	BBitmap* srcBuffer = new (std::nothrow) BBitmap(bitmap);
+	FlexBitmap* bitmap = view->ReturnImage()->ReturnActiveBitmap();
+	FlexBitmap* srcBuffer = new (std::nothrow) FlexBitmap(bitmap);
 	if (srcBuffer == NULL) {
 		delete coordinate_reader;
 		return NULL;
 	}
-	BBitmap* tmpBuffer = new (std::nothrow) BBitmap(bitmap);
+	FlexBitmap* tmpBuffer = new (std::nothrow) FlexBitmap(bitmap);
 	if (tmpBuffer == NULL) {
 		delete srcBuffer;
 		delete coordinate_reader;
@@ -106,7 +106,7 @@ AirBrushTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 	clear_color.word = target_color;
 	clear_color.bytes[3] = 0x00;
 
-	BitmapUtilities::ClearBitmap(tmpBuffer, clear_color.word);
+	BitmapUtilities::ClearBitmap(tmpBuffer->Bitmap(), clear_color.word);
 
 	BitmapDrawer* drawer = new BitmapDrawer(tmpBuffer);
 	Selection* selection = view->GetSelection();
@@ -179,7 +179,7 @@ AirBrushTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 			prev_point = point;
 			imageUpdater->AddRect(rc);
 			SetLastUpdatedRect(LastUpdatedRect() | rc);
-			BitmapUtilities::CompositeBitmapOnSource(bitmap, srcBuffer, tmpBuffer, rc,
+			BitmapUtilities::CompositeBitmapOnSource(bitmap->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), rc,
 				src_over_fixed, target_color);
 		}
 	} else if (fToolSettings.mode == HS_SPRAY_MODE) { // Do the spray
@@ -251,7 +251,7 @@ AirBrushTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 
 			imageUpdater->AddRect(rc);
 			SetLastUpdatedRect(LastUpdatedRect() | rc);
-			BitmapUtilities::CompositeBitmapOnSource(bitmap, srcBuffer, tmpBuffer, rc);
+			BitmapUtilities::CompositeBitmapOnSource(bitmap->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), rc);
 		}
 
 		delete generator;

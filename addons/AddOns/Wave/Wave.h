@@ -13,6 +13,8 @@
 #include <Slider.h>
 #include <Spinner.h>
 
+
+#include "FlexBitmap.h"
 #include "ManipulatorSettings.h"
 #include "WindowGUIManipulator.h"
 
@@ -70,8 +72,8 @@ public:
 class WaveManipulatorView;
 
 class WaveManipulator : public WindowGUIManipulator {
-	BBitmap*	preview_bitmap;
-	BBitmap*	copy_of_the_preview_bitmap;
+	FlexBitmap*	preview_bitmap;
+	FlexBitmap*	copy_of_the_preview_bitmap;
 
 
 	WaveManipulatorSettings	settings;
@@ -88,14 +90,14 @@ class WaveManipulator : public WindowGUIManipulator {
 	Selection*	selection;
 
 public:
-				WaveManipulator(BBitmap*);
+				WaveManipulator(FlexBitmap*);
 				~WaveManipulator();
 
 	void		MouseDown(BPoint, uint32 buttons, BView*, bool);
 	int32		PreviewBitmap(bool full_quality = FALSE, BRegion* = NULL);
-	BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*, BStatusBar*);
+	FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*, BStatusBar*);
 	void		Reset();
-	void		SetPreviewBitmap(BBitmap*);
+	void		SetPreviewBitmap(FlexBitmap*);
 	const char*	ReturnHelpString();
 	const char*	ReturnName();
 

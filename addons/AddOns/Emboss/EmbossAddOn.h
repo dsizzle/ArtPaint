@@ -9,7 +9,9 @@
 #ifndef EMBOSS_MANIPULATOR_H
 #define EMBOSS_MANIPULATOR_H
 
+#include "FlexBitmap.h"
 #include "Manipulator.h"
+
 
 class EmbossManipulator : public Manipulator {
 	Selection*	selection;
@@ -17,7 +19,7 @@ class EmbossManipulator : public Manipulator {
 public:
 				EmbossManipulator();
 
-	BBitmap*	ManipulateBitmap(BBitmap*, BStatusBar*);
+	FlexBitmap*	ManipulateBitmap(FlexBitmap*, BStatusBar*);
 	const char*	ReturnHelpString();
 	const char*	ReturnName();
 	void		SetSelection(Selection* new_selection)

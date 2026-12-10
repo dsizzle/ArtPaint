@@ -44,13 +44,13 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	return new ThresholdManipulator(bm, i);
 }
 
 
-ThresholdManipulator::ThresholdManipulator(BBitmap* bm, ManipulatorInformer* i)
+ThresholdManipulator::ThresholdManipulator(FlexBitmap* bm, ManipulatorInformer* i)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -78,9 +78,9 @@ ThresholdManipulator::~ThresholdManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 ThresholdManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	ThresholdManipulatorSettings* new_settings = dynamic_cast<ThresholdManipulatorSettings*>(set);
 
@@ -98,7 +98,7 @@ ThresholdManipulator::ManipulateBitmap(
 		target_bitmap = original;
 	} else {
 		source_bitmap = original;
-		target_bitmap = new BBitmap(original->Bounds(), B_RGB32, FALSE);
+		target_bitmap = new FlexBitmap(original->Bounds(), B_RGB32, FALSE);
 	}
 
 	current_resolution = 1;
@@ -329,7 +329,7 @@ ThresholdManipulator::MouseDown(BPoint point, uint32, BView*, bool first_click)
 
 
 void
-ThresholdManipulator::SetPreviewBitmap(BBitmap* bm)
+ThresholdManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (preview_bitmap != bm) {
 		delete copy_of_the_preview_bitmap;
@@ -525,7 +525,7 @@ ThresholdManipulatorView::ChangeSettings(ManipulatorSettings* newSettings)
 
 
 void
-ThresholdManipulatorView::SetBitmap(BBitmap* bitmap)
+ThresholdManipulatorView::SetBitmap(FlexBitmap* bitmap)
 {
 	threshold_control->SetBitmap(bitmap);
 }

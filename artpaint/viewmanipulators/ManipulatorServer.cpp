@@ -99,7 +99,7 @@ ManipulatorServer::ManipulatorFor(manipulator_type type, image_id imageId) const
 	switch (type) {
 		case ADD_ON_MANIPULATOR:
 		{
-			Manipulator* (*Instantiate)(BBitmap*, ManipulatorInformer*);
+			Manipulator* (*Instantiate)(FlexBitmap*, ManipulatorInformer*);
 			status_t status = get_image_symbol(
 				imageId, "instantiate_add_on", B_SYMBOL_TYPE_TEXT, (void**)&Instantiate);
 			if (status == B_OK) {
@@ -111,7 +111,7 @@ ManipulatorServer::ManipulatorFor(manipulator_type type, image_id imageId) const
 				GUIManipulator* gui_manipulator = dynamic_cast<GUIManipulator*>(manipulator);
 				if (gui_manipulator && _GetNodeFor(imageId, &node) == B_OK)
 					gui_manipulator->ReadSettings(&node);
-			}
+			} 
 		} break;
 		case FREE_TRANSFORM_MANIPULATOR:
 		{
@@ -282,7 +282,7 @@ ManipulatorServer::_LoadAddOns(const BPath& path)
 					fAddonNames.insert(addOnName);
 					fAddOnImages.push_back(imageId);
 				}
-			}
+			} 
 		}
 	}
 }

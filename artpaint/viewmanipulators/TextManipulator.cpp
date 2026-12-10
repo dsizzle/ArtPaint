@@ -55,7 +55,7 @@
 using ArtPaint::Interface::NumberSliderControl;
 
 
-TextManipulator::TextManipulator(BBitmap* bm)
+TextManipulator::TextManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -114,8 +114,8 @@ TextManipulator::Draw(BView* view, float)
 }
 
 
-BBitmap*
-TextManipulator::ManipulateBitmap(ManipulatorSettings* set, BBitmap* original, BStatusBar*)
+FlexBitmap*
+TextManipulator::ManipulateBitmap(ManipulatorSettings* set, FlexBitmap* original, BStatusBar*)
 {
 	TextManipulatorSettings* new_settings = dynamic_cast<TextManipulatorSettings*>(set);
 
@@ -143,7 +143,7 @@ TextManipulator::ManipulateBitmap(ManipulatorSettings* set, BBitmap* original, B
 
 	// new_bitmap should be deleted at the end of this function.
 	// This was not done properly before and it caused quite a big memory-leak.
-	BBitmap* new_bitmap = DuplicateBitmap(original, 0, TRUE);
+	FlexBitmap* new_bitmap = DuplicateBitmap(original, 0, TRUE);
 	BView* new_view = new BView(new_bitmap->Bounds(), "new_view", B_FOLLOW_NONE, B_WILL_DRAW);
 	new_bitmap->AddChild(new_view);
 	new_bitmap->Lock();
@@ -409,7 +409,7 @@ TextManipulator::PreviewBitmap(bool full_quality, BRegion* updated_region)
 
 
 void
-TextManipulator::SetPreviewBitmap(BBitmap* bm)
+TextManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (bm != preview_bitmap) {
 		delete copy_of_the_preview_bitmap;

@@ -9,6 +9,9 @@
 #ifndef MANIPULATOR_H
 #define MANIPULATOR_H
 
+#include "FlexBitmap.h"
+
+
 #include <image.h>
 
 
@@ -60,7 +63,7 @@ public:
 									Manipulator();
 	virtual							~Manipulator() {}
 
-	virtual	BBitmap*				ManipulateBitmap(BBitmap*, BStatusBar*) = 0;
+	virtual	FlexBitmap*				ManipulateBitmap(FlexBitmap*, BStatusBar*) = 0;
 	virtual	ManipulatorSettings*	ReturnSettings() { return NULL; }
 	virtual	const char*				ReturnName() = 0;
 	virtual const char*				ReturnHelpString() { return NULL; }
@@ -71,7 +74,7 @@ public:
 	virtual BBitmap*				ManipulateSelectionBitmap() { return NULL; }
 
 protected:
-			BBitmap*				DuplicateBitmap(BBitmap* source,
+			FlexBitmap*				DuplicateBitmap(FlexBitmap* source,
 										int32 inset = 0,
 										bool acceptViews = false);
 

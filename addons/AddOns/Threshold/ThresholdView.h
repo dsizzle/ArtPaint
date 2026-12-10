@@ -14,6 +14,10 @@
 #include <MenuField.h>
 #include <Rect.h>
 
+
+#include "FlexBitmap.h"
+
+
 class ThresholdView : public BControl {
 public:
 		ThresholdView(BMessage*);
@@ -31,14 +35,14 @@ void	MouseMoved(BPoint,uint32,const BMessage*);
 void	MouseUp(BPoint);
 
 void	SetValue(int32 value);
-void	SetBitmap(BBitmap *bitmap);
+void	SetBitmap(FlexBitmap *bitmap);
 
 private:
 BBitmap		*histogramBitmap;
 int32		histogram[256];
 BRect		histogramRect;
 
-BBitmap		*analyzedBitmap;
+FlexBitmap		*analyzedBitmap;
 
 int32		threshold;
 int32		mode;

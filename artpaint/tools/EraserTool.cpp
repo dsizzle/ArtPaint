@@ -85,19 +85,19 @@ EraserTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 		return NULL;
 	}
 
-	BBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
+	FlexBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
 	if (buffer == NULL) {
 		delete coordinate_reader;
 		delete the_script;
 		return NULL;
 	}
-	BBitmap* srcBuffer = new (std::nothrow) BBitmap(buffer);
+	FlexBitmap* srcBuffer = new (std::nothrow) FlexBitmap(buffer);
 	if (srcBuffer == NULL) {
 		delete coordinate_reader;
 		delete the_script;
 		return NULL;
 	}
-	BBitmap* tmpBuffer = new (std::nothrow) BBitmap(buffer);
+	FlexBitmap* tmpBuffer = new (std::nothrow) FlexBitmap(buffer);
 	if (tmpBuffer == NULL) {
 		delete coordinate_reader;
 		delete the_script;
@@ -110,7 +110,7 @@ EraserTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 	clear_color.bytes[3] = 0x00;
 	tmp_draw_color.word = 0xFFFFFFFF;
 
-	BitmapUtilities::ClearBitmap(tmpBuffer, clear_color.word);
+	BitmapUtilities::ClearBitmap(tmpBuffer->Bitmap(), clear_color.word);
 
 	Selection* selection = view->GetSelection();
 	BitmapDrawer* drawer = new BitmapDrawer(tmpBuffer);
@@ -153,7 +153,7 @@ EraserTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 		brush_width_per_2 = floor(brush->Width() / 2);
 		brush_height_per_2 = floor(brush->Height() / 2);
 
-		brush->draw(tmpBuffer,
+		brush->draw(tmpBuffer->Bitmap(),
 			BPoint(prev_point.x - brush_width_per_2, prev_point.y - brush_height_per_2), selection);
 	} else {
 		brush = NULL;
@@ -179,7 +179,7 @@ EraserTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 	// a separate thread.
 	buffer->Lock();
 	BitmapUtilities::CompositeBitmapOnSource(
-		buffer, srcBuffer, tmpBuffer, updated_rect, composite_func, background.word);
+		buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), updated_rect, composite_func, background.word);
 	buffer->Unlock();
 
 	SetLastUpdatedRect(updated_rect);
@@ -192,9 +192,9 @@ EraserTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 		if (prev_point != point) {
 			the_script->AddPoint(point);
 			if (fToolSettings.use_current_brush == true && brush != NULL) {
-				brush->draw(tmpBuffer,
+				brush->draw(tmpBuffer->Bitmap(),
 					BPoint(point.x - brush_width_per_2, point.y - brush_height_per_2), selection);
-				brush->draw_line(tmpBuffer, point, prev_point, selection);
+				brush->draw_line(tmpBuffer->Bitmap(), point, prev_point, selection);
 			} else {
 				if (diameter != 1) {
 					drawer->DrawCircle(point, diameter / 2, tmp_draw_color.word, true, true,
@@ -222,7 +222,7 @@ EraserTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 
 			buffer->Lock();
 			BitmapUtilities::CompositeBitmapOnSource(
-				buffer, srcBuffer, tmpBuffer, updated_rect, composite_func, background.word);
+				buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), updated_rect, composite_func, background.word);
 			buffer->Unlock();
 
 			prev_point = point;

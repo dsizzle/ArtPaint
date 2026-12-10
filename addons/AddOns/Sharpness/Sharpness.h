@@ -9,6 +9,8 @@
 #ifndef SHARPNESS_H
 #define SHARPNESS_H
 
+
+#include "FlexBitmap.h"
 #include "ManipulatorSettings.h"
 #include "WindowGUIManipulator.h"
 
@@ -56,10 +58,10 @@ public:
 class SharpnessManipulatorView;
 
 class SharpnessManipulator : public WindowGUIManipulator {
-			BBitmap*	preview_bitmap;
-			BBitmap*	copy_of_the_preview_bitmap;
+			FlexBitmap*	preview_bitmap;
+			FlexBitmap*	copy_of_the_preview_bitmap;
 
-			BBitmap*	blurred_image;
+			FlexBitmap*	blurred_image;
 
 			int32		lowest_available_quality;
 			int32		highest_available_quality;
@@ -77,8 +79,8 @@ class SharpnessManipulator : public WindowGUIManipulator {
 
 			Selection*	selection;
 
-			BBitmap*	source_bitmap;
-			BBitmap*	target_bitmap;
+			FlexBitmap*	source_bitmap;
+			FlexBitmap*	target_bitmap;
 			BStatusBar*	progress_bar;
 
 			void		start_threads();
@@ -88,16 +90,16 @@ class SharpnessManipulator : public WindowGUIManipulator {
 
 			int32		processor_count;
 
-			void		CalculateLuminanceImage(BBitmap*);
+			void		CalculateLuminanceImage(FlexBitmap*);
 
 public:
-						SharpnessManipulator(BBitmap*);
+						SharpnessManipulator(FlexBitmap*);
 						~SharpnessManipulator();
 
 			int32		PreviewBitmap(bool full_quality = FALSE, BRegion* = NULL);
-			BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*, BStatusBar*);
+			FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*, BStatusBar*);
 			void		Reset();
-			void		SetPreviewBitmap(BBitmap*);
+			void		SetPreviewBitmap(FlexBitmap*);
 			const char*	ReturnHelpString();
 			const char*	ReturnName();
 

@@ -41,7 +41,7 @@
 #define PI M_PI
 
 
-RotationManipulator::RotationManipulator(BBitmap* bitmap)
+RotationManipulator::RotationManipulator(FlexBitmap* bitmap)
 	:
 	WindowGUIManipulator(),
 	selection(NULL),
@@ -89,7 +89,7 @@ RotationManipulator::~RotationManipulator()
 
 
 void
-RotationManipulator::SetPreviewBitmap(BBitmap* bitmap)
+RotationManipulator::SetPreviewBitmap(FlexBitmap* bitmap)
 {
 	if (config_view != NULL)
 		config_view->SetAngle(0.0);
@@ -213,9 +213,9 @@ RotationManipulator::MouseDown(BPoint point, uint32 buttons, BView*, bool first_
 }
 
 
-BBitmap*
+FlexBitmap*
 RotationManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	// Here move the contents of the original-bitmap to the new_bitmap,
 	// rotated by s->angle around s->origin.
@@ -233,11 +233,11 @@ RotationManipulator::ManipulateBitmap(
 	if (new_settings->angle == 0)
 		return NULL;
 
-	BBitmap* new_bitmap;
+	FlexBitmap* new_bitmap;
 	if (original != preview_bitmap) {
 		original->Lock();
 		BRect bitmap_frame = original->Bounds();
-		new_bitmap = new BBitmap(bitmap_frame, B_RGB32);
+		new_bitmap = new FlexBitmap(bitmap_frame, B_RGB32);
 		original->Unlock();
 		if (new_bitmap->IsValid() == FALSE)
 			throw std::bad_alloc();

@@ -1483,7 +1483,7 @@ PaintWindow::_AddAddOnsToMenu(void* data)
 						continue;
 
 					if (*add_on_version == ADD_ON_API_VERSION) {
-						Manipulator* (*Instantiate)(BBitmap*, ManipulatorInformer*);
+						Manipulator* (*Instantiate)(FlexBitmap*, ManipulatorInformer*);
 						status_t status = get_image_symbol(
 							*it, "instantiate_add_on", B_SYMBOL_TYPE_TEXT, (void**)&Instantiate);
 						if (status == B_OK) {
@@ -1504,9 +1504,9 @@ PaintWindow::_AddAddOnsToMenu(void* data)
 
 								delete manipulator;
 								manipulator = NULL;
-							}
-						}
-					}
+							} 
+						} 
+					} 
 				}
 
 				for (auto it = manip_map.begin(); it != manip_map.end(); ++it) {
@@ -1523,7 +1523,7 @@ PaintWindow::_AddAddOnsToMenu(void* data)
 
 					for (auto itInner = manipValue.begin(); itInner != manipValue.end(); ++itInner) {
 						int32 id = itInner->second;
-						Manipulator* (*Instantiate)(BBitmap*, ManipulatorInformer*);
+						Manipulator* (*Instantiate)(FlexBitmap*, ManipulatorInformer*);
 						status_t status = get_image_symbol(
 							id, "instantiate_add_on", B_SYMBOL_TYPE_TEXT, (void**)&Instantiate);
 						if (status == B_OK) {

@@ -36,7 +36,7 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap*, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap*, ManipulatorInformer* i)
 {
 	delete i;
 	return new WoodManipulator();
@@ -57,8 +57,8 @@ WoodManipulator::~WoodManipulator()
 }
 
 
-BBitmap*
-WoodManipulator::ManipulateBitmap(BBitmap* original, BStatusBar* status_bar)
+FlexBitmap*
+WoodManipulator::ManipulateBitmap(FlexBitmap* original, BStatusBar* status_bar)
 {
 	BStopWatch watch("PerlinWood");
 

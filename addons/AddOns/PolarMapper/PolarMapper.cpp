@@ -37,14 +37,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new PolarMapper(bm);
 }
 
 
-PolarMapper::PolarMapper(BBitmap*)
+PolarMapper::PolarMapper(FlexBitmap*)
 	:
 	Manipulator(),
 	selection(NULL)
@@ -52,14 +52,14 @@ PolarMapper::PolarMapper(BBitmap*)
 }
 
 
-BBitmap*
-PolarMapper::ManipulateBitmap(BBitmap* original, BStatusBar* status_bar)
+FlexBitmap*
+PolarMapper::ManipulateBitmap(FlexBitmap* original, BStatusBar* status_bar)
 {
 	BWindow* status_bar_window = NULL;
 	if (status_bar != NULL)
 		status_bar_window = status_bar->Window();
 
-	BBitmap* spare_buffer = new BBitmap(original->Bounds(), B_RGBA32);
+	FlexBitmap* spare_buffer = new FlexBitmap(original->Bounds(), B_RGBA32);
 
 	// first map it
 	int32 width = original->Bounds().Width() + 1;

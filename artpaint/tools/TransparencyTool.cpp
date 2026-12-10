@@ -71,7 +71,7 @@ TransparencyTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 		return NULL;
 	reading_coordinates = true;
 
-	BBitmap* bitmap = view->ReturnImage()->ReturnActiveBitmap();
+	FlexBitmap* bitmap = view->ReturnImage()->ReturnActiveBitmap();
 
 	ToolScript* the_script
 		= new ToolScript(Type(), fToolSettings, ((PaintApplication*)be_app)->Color(true));

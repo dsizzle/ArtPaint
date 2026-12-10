@@ -10,6 +10,7 @@
 #ifndef LEVELS_H
 #define LEVELS_H
 
+#include "FlexBitmap.h"
 #include "FloatControl.h"
 #include "ManipulatorSettings.h"
 #include "NumberControl.h"
@@ -113,8 +114,8 @@ public:
 class LevelsManipulatorView;
 
 class LevelsManipulator : public WindowGUIManipulator {
-			BBitmap* preview_bitmap;
-			BBitmap* copy_of_the_preview_bitmap;
+			FlexBitmap* preview_bitmap;
+			FlexBitmap* copy_of_the_preview_bitmap;
 
 			int32	lowest_available_quality;
 			int32	highest_available_quality;
@@ -134,8 +135,8 @@ class LevelsManipulator : public WindowGUIManipulator {
 
 			Selection*	selection;
 
-			BBitmap*	source_bitmap;
-			BBitmap*	target_bitmap;
+			FlexBitmap*	source_bitmap;
+			FlexBitmap*	target_bitmap;
 			BStatusBar*	progress_bar;
 
 			void	start_threads();
@@ -145,13 +146,13 @@ class LevelsManipulator : public WindowGUIManipulator {
 	union color_conversion color_map[256];
 
 public:
-				LevelsManipulator(BBitmap*);
+				LevelsManipulator(FlexBitmap*);
 				~LevelsManipulator();
 
 	int32		PreviewBitmap(bool full_quality = FALSE, BRegion* = NULL);
-	BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*, BStatusBar*);
+	FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*, BStatusBar*);
 	void		Reset();
-	void		SetPreviewBitmap(BBitmap*);
+	void		SetPreviewBitmap(FlexBitmap*);
 	const char*	ReturnHelpString();
 	const char*	ReturnName();
 
@@ -192,7 +193,7 @@ public:
 	void	AttachedToWindow();
 	void	MessageReceived(BMessage*);
 	void	ChangeSettings(ManipulatorSettings*);
-	void	SetBitmap(BBitmap*);
+	void	SetBitmap(FlexBitmap*);
 	void	GenerateHistograms();
 	void	DrawHistogram();
 	void	SetBlackPoint(uint32 color);
@@ -236,7 +237,7 @@ private:
 
 	BRect						histogramRect;
 
-	BBitmap*					analyzedBitmap;
+	FlexBitmap*					analyzedBitmap;
 	uint32						mode;
 	PreviewView* 				histogramView;
 };

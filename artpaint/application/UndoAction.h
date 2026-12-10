@@ -11,6 +11,7 @@
 
 #include <Rect.h>
 
+#include "FlexBitmap.h"
 #include "ToolScript.h"
 #include "Manipulator.h"
 
@@ -37,7 +38,7 @@ class UndoAction {
 	friend class UndoQueue;
 
 	BRect	 			bounding_rect;
-	BBitmap**			undo_bitmaps;
+	FlexBitmap**		undo_bitmaps;
 	BRect*				undo_rects;
 	int32 				undo_bitmap_count;
 
@@ -56,8 +57,8 @@ class UndoAction {
 
 	bool				size_has_changed;
 
-	void				StoreDifferences(BBitmap*old,	BBitmap* current, BRect area);
-	BRect				RestoreDifference(BBitmap*, BBitmap*);
+	void				StoreDifferences(FlexBitmap*old, FlexBitmap* current, BRect area);
+	BRect				RestoreDifference(FlexBitmap*, FlexBitmap*);
 
 	enum bitmap_difference {
 		NO_DIFFERENCE,
@@ -74,8 +75,8 @@ public:
 
 				~UndoAction();
 
-	status_t	StoreUndo(BBitmap*);
-	BBitmap*	ApplyUndo(BBitmap*, BRect&);
+	status_t	StoreUndo(FlexBitmap*);
+	FlexBitmap*	ApplyUndo(FlexBitmap*, BRect&);
 
 
 	void		SetEvent(UndoEvent* e) { event = e; }
