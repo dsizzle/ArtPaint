@@ -14,7 +14,9 @@
 #ifndef CLONE_TOOL_H
 #define CLONE_TOOL_H
 
+
 #include "DrawingTool.h"
+#include "FlexBitmap.h"
 
 
 class BBitmap;

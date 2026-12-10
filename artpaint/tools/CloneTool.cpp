@@ -11,7 +11,7 @@
  *
  */
 
- #include "CloneTool.h"
+#include "CloneTool.h"
 
 #include "BitmapDrawer.h"
 #include "BitmapUtilities.h"
@@ -86,7 +86,7 @@ CloneTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint viewPoi
 
 		return NULL;
 	}
-	BBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
+	FlexBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
 
 	if (buffer == NULL) {
 		delete coordinate_reader;
@@ -94,21 +94,21 @@ CloneTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint viewPoi
 
 		return NULL;
 	}
-	BBitmap* srcBitmap;
+	FlexBitmap* srcBitmap;
 
 	if (fToolSettings.preview_enabled == 0)
 		srcBitmap = view->ReturnImage()->ReturnActiveBitmap();
 	else
-		srcBitmap = view->ReturnImage()->ReturnRenderedImage();
+		srcBitmap = new FlexBitmap(view->ReturnImage()->ReturnRenderedImage());
 
-	BBitmap* srcBuffer = new (std::nothrow) BBitmap(srcBitmap);
+	FlexBitmap* srcBuffer = new (std::nothrow) FlexBitmap(srcBitmap);
 	if (srcBuffer == NULL) {
 		delete coordinate_reader;
 		delete the_script;
 
 		return NULL;
 	}
-	BBitmap* tmpBuffer = new (std::nothrow) BBitmap(buffer);
+	FlexBitmap* tmpBuffer = new (std::nothrow) FlexBitmap(buffer);
 	if (tmpBuffer == NULL) {
 		delete coordinate_reader;
 		delete the_script;
@@ -119,7 +119,7 @@ CloneTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint viewPoi
 	clear_color.word = 0xFFFFFFFF;
 	clear_color.bytes[3] = 0x00;
 
-	BitmapUtilities::ClearBitmap(tmpBuffer, clear_color.word);
+	BitmapUtilities::ClearBitmap(tmpBuffer->Bitmap(), clear_color.word);
 
 	Selection* selection = view->GetSelection();
 	BitmapDrawer* drawer = new (std::nothrow) BitmapDrawer(tmpBuffer);
@@ -159,7 +159,7 @@ CloneTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint viewPoi
 
 	ImageUpdater* imageUpdater = new ImageUpdater(view, 2000);
 
-	brush->draw(tmpBuffer,
+	brush->draw(tmpBuffer->Bitmap(),
 		BPoint(prev_point.x - brush_width_per_2, prev_point.y - brush_height_per_2), selection);
 
 	// This makes sure that the view is updated even if just one point is drawn
@@ -180,7 +180,7 @@ CloneTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint viewPoi
 
 	buffer->Lock();
 	BitmapUtilities::CompositeBitmapOnSourceFromOffset(
-				buffer, srcBuffer, tmpBuffer, updated_rect, src_over_fixed,
+				buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), updated_rect, src_over_fixed,
 				point_delta, pressure);
 	buffer->Unlock();
 
@@ -193,9 +193,9 @@ CloneTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint viewPoi
 		if (prev_point != point) {
 			origin_delta = point - orig_point;
 			the_script->AddPoint(point);
-			brush->draw(tmpBuffer,
+			brush->draw(tmpBuffer->Bitmap(),
 				BPoint(point.x - brush_width_per_2, point.y - brush_height_per_2), selection);
-			brush->draw_line(tmpBuffer, point, prev_point, selection);
+			brush->draw_line(tmpBuffer->Bitmap(), point, prev_point, selection);
 
 			updated_rect.left
 				= min_c(point.x - brush_width_per_2 - 1, prev_point.x - brush_width_per_2 - 1);
@@ -213,7 +213,7 @@ CloneTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint viewPoi
 
 			buffer->Lock();
 			BitmapUtilities::CompositeBitmapOnSourceFromOffset(
-				buffer, srcBuffer, tmpBuffer, updated_rect, src_over_fixed,
+				buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), updated_rect, src_over_fixed,
 				point_delta, pressure);
 			buffer->Unlock();
 

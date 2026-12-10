@@ -172,11 +172,11 @@ UndoQueue::RemoveEvent(UndoEvent* event)
 }
 
 
-BBitmap*
-UndoQueue::ReturnLayerSpareBitmap(int32 layer_id, BBitmap* layer_bitmap)
+FlexBitmap*
+UndoQueue::ReturnLayerSpareBitmap(int32 layer_id, FlexBitmap* layer_bitmap)
 {
 	if (layer_id > layer_bitmap_count - 1) {
-		BBitmap** new_bitmaps = new BBitmap*[layer_id + 1];
+		FlexBitmap** new_bitmaps = new FlexBitmap*[layer_id + 1];
 		for (int32 i = 0; i < layer_id + 1; i++)
 			new_bitmaps[i] = NULL;
 
@@ -192,7 +192,7 @@ UndoQueue::ReturnLayerSpareBitmap(int32 layer_id, BBitmap* layer_bitmap)
 
 	if (layer_bitmaps[layer_id] == NULL) {
 		if (layer_bitmap != NULL) {
-			layer_bitmaps[layer_id] = new BBitmap(layer_bitmap->Bounds(), B_RGB32);
+			layer_bitmaps[layer_id] = new FlexBitmap(layer_bitmap->RawBounds(), B_RGBA32);
 			if (layer_bitmaps[layer_id]->IsValid() == FALSE)
 				throw std::bad_alloc();
 		}
@@ -203,11 +203,11 @@ UndoQueue::ReturnLayerSpareBitmap(int32 layer_id, BBitmap* layer_bitmap)
 
 
 status_t
-UndoQueue::ChangeLayerSpareBitmap(int32 layer_id, BBitmap* layer_bitmap)
+UndoQueue::ChangeLayerSpareBitmap(int32 layer_id, FlexBitmap* layer_bitmap)
 {
 	// This function doesn't delete the old bitmap.
 	if (layer_id > layer_bitmap_count - 1) {
-		BBitmap** new_bitmaps = new BBitmap*[layer_id + 1];
+		FlexBitmap** new_bitmaps = new FlexBitmap*[layer_id + 1];
 		for (int32 i = 0; i < layer_id + 1; i++)
 			new_bitmaps[i] = NULL;
 
@@ -221,15 +221,16 @@ UndoQueue::ChangeLayerSpareBitmap(int32 layer_id, BBitmap* layer_bitmap)
 	}
 
 	if (layer_bitmap != NULL) {
-		layer_bitmaps[layer_id] = new BBitmap(layer_bitmap->Bounds(), B_RGB32);
+		layer_bitmaps[layer_id] = new FlexBitmap(layer_bitmap->RawBounds(), B_RGB32);
 		if (layer_bitmaps[layer_id]->IsValid() == FALSE)
 			throw std::bad_alloc();
 
-		uint32* spare_bits = (uint32*)layer_bitmaps[layer_id]->Bits();
-		uint32* bits = (uint32*)layer_bitmap->Bits();
-		uint32 bitslength = layer_bitmap->BitsLength() / 4;
+		uint32* spare_bits = (uint32*)layer_bitmaps[layer_id]->RawBits();
+		uint32* bits = (uint32*)layer_bitmap->RawBits();
+		uint32 bitslength = layer_bitmap->RawBitsLength() / layer_bitmap->BytesPerPixel();
 		for (uint32 i = 0; i < bitslength; i++)
 			*spare_bits++ = *bits++;
+		layer_bitmaps[layer_id]->SetOffset(layer_bitmap->Offset());
 	} else
 		layer_bitmaps[layer_id] = NULL;
 
@@ -238,11 +239,11 @@ UndoQueue::ChangeLayerSpareBitmap(int32 layer_id, BBitmap* layer_bitmap)
 
 
 void
-UndoQueue::RegisterLayer(int32 layer_id, BBitmap* layer_bitmap)
+UndoQueue::RegisterLayer(int32 layer_id, FlexBitmap* layer_bitmap)
 {
 	if ((maximum_queue_depth > 0) || (maximum_queue_depth == INFINITE_QUEUE_DEPTH)) {
 		if (layer_id > layer_bitmap_count - 1) {
-			BBitmap** new_bitmaps = new BBitmap*[layer_id + 1];
+			FlexBitmap** new_bitmaps = new FlexBitmap*[layer_id + 1];
 			for (int32 i = 0; i < layer_id + 1; i++)
 				new_bitmaps[i] = NULL;
 
@@ -257,16 +258,18 @@ UndoQueue::RegisterLayer(int32 layer_id, BBitmap* layer_bitmap)
 
 		if (layer_bitmaps[layer_id] == NULL) {
 			if (layer_bitmap != NULL) {
-				layer_bitmaps[layer_id] = new BBitmap(layer_bitmap->Bounds(), B_RGB32);
+				layer_bitmaps[layer_id] = new FlexBitmap(layer_bitmap->RawBounds(), B_RGBA32);
 				if (layer_bitmaps[layer_id]->IsValid() == FALSE)
 					throw std::bad_alloc();
 
-				uint32* source_bits = (uint32*)layer_bitmap->Bits();
-				uint32* target_bits = (uint32*)layer_bitmaps[layer_id]->Bits();
-				int32 bitslength = layer_bitmap->BitsLength() / 4;
+				uint32* source_bits = (uint32*)layer_bitmap->RawBits();
+				uint32* target_bits = (uint32*)layer_bitmaps[layer_id]->RawBits();
+				int32 bitslength = layer_bitmap->RawBitsLength() / layer_bitmap->BytesPerPixel();
 
 				for (int32 i = 0; i < bitslength; i++)
 					*target_bits++ = *source_bits++;
+					
+				layer_bitmaps[layer_id]->SetOffset(layer_bitmap->Offset());
 			}
 		}
 	}

@@ -11,8 +11,11 @@
 #ifndef CROP_MANIPULATOR_H
 #define	CROP_MANIPULATOR_H
 
+
+#include "FlexBitmap.h"
 #include "WindowGUIManipulator.h"
 #include "ManipulatorSettings.h"
+
 
 #include <Button.h>
 #include <CheckBox.h>
@@ -38,12 +41,12 @@ using ArtPaint::Interface::NumberControl;
 
 
 class CropManipulator : public WindowGUIManipulator {
-			BBitmap*	ManipulateBitmap(BBitmap* b, BStatusBar* stb)
+			FlexBitmap*	ManipulateBitmap(FlexBitmap* b, BStatusBar* stb)
 							{ return WindowGUIManipulator::ManipulateBitmap(b, stb); }
 
-			BBitmap*	target_bitmap;
-			BBitmap*	preview_bitmap;
-			BBitmap*	copy_of_the_preview_bitmap;
+			FlexBitmap*	target_bitmap;
+			FlexBitmap*	preview_bitmap;
+			FlexBitmap*	copy_of_the_preview_bitmap;
 
 			float 		min_x, max_x;
 			float		min_y, max_y;
@@ -69,21 +72,21 @@ class CropManipulator : public WindowGUIManipulator {
 
 			Selection*	selection;
 public:
-						CropManipulator(BBitmap*);
+						CropManipulator(FlexBitmap*);
 						~CropManipulator();
-
+ 
 			void		MouseDown(BPoint, uint32, BView*, bool);
 
 			BRegion		Draw(BView*, float);
 
-			BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap* original, BStatusBar*);
+			FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap* original, BStatusBar*);
 			void		SetValues(float, float, float, float);
 
 			int32		PreviewBitmap(bool full_quality = false, BRegion* updated_region = NULL);
 
 			BView*		MakeConfigurationView(const BMessenger& target);
 			void		Reset();
-			void		SetPreviewBitmap(BBitmap*);
+			void		SetPreviewBitmap(FlexBitmap*);
 
 	const	char*		ReturnHelpString();
 	const	char*		ReturnName();

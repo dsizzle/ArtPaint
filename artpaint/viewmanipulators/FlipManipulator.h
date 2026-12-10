@@ -6,6 +6,8 @@
  * 		Heikki Suhonen <heikki.suhonen@gmail.com>
  *
  */
+ 
+#include "FlexBitmap.h" 
 #include "Manipulator.h"
 
 #ifndef FLIP_MANIPULATOR_H
@@ -15,7 +17,7 @@
 class HorizFlipManipulator : public Manipulator {
 public:
 						HorizFlipManipulator();
-		BBitmap*		ManipulateBitmap(BBitmap* original, BStatusBar*);
+		FlexBitmap*		ManipulateBitmap(FlexBitmap* original, BStatusBar*);
 
 		const char*		ReturnName();
 		void			SetSelection(Selection* new_selection) { selection = new_selection; };
@@ -33,7 +35,7 @@ private:
 class VertFlipManipulator : public Manipulator {
 public:
 						VertFlipManipulator();
-		BBitmap*		ManipulateBitmap(BBitmap* original, BStatusBar*);
+		FlexBitmap*		ManipulateBitmap(FlexBitmap* original, BStatusBar*);
 
 		const char*		ReturnName();
 		void			SetSelection(Selection* new_selection) { selection = new_selection; };

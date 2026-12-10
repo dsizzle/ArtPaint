@@ -9,7 +9,10 @@
 #ifndef HALFTONE_H
 #define HALFTONE_H
 
+
+#include "FlexBitmap.h"
 #include "Manipulator.h"
+
 
 class ManipulatorInformer;
 
@@ -29,18 +32,18 @@ class Halftone : public Manipulator {
 
 ManipulatorInformer	*informer;
 
-	BBitmap*	round_dot_halftone(BBitmap*, Selection*, BStatusBar*);
-	BBitmap*	diagonal_line_halftone(BBitmap*, Selection*, BStatusBar*);
-	BBitmap*	ordered_dither_halftone(BBitmap*, Selection*, BStatusBar*);
-	BBitmap*	fs_dither_halftone(BBitmap*, Selection*, BStatusBar*);
-	BBitmap*	ncandidate_dither_halftone(BBitmap*, Selection*, BStatusBar*);
+	FlexBitmap*	round_dot_halftone(FlexBitmap*, Selection*, BStatusBar*);
+	FlexBitmap*	diagonal_line_halftone(FlexBitmap*, Selection*, BStatusBar*);
+	FlexBitmap*	ordered_dither_halftone(FlexBitmap*, Selection*, BStatusBar*);
+	FlexBitmap*	fs_dither_halftone(FlexBitmap*, Selection*, BStatusBar*);
+	FlexBitmap*	ncandidate_dither_halftone(FlexBitmap*, Selection*, BStatusBar*);
 	Selection*	selection;
 
 public:
 				Halftone(ManipulatorInformer*);
 				~Halftone();
 
-	BBitmap*	ManipulateBitmap(BBitmap*, BStatusBar*);
+	FlexBitmap*	ManipulateBitmap(FlexBitmap*, BStatusBar*);
 	const char*	ReturnHelpString();
 	const char*	ReturnName();
 	void		SetSelection(Selection* new_selection)

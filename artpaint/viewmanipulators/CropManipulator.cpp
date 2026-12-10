@@ -37,7 +37,7 @@
 using ArtPaint::Interface::NumberControl;
 
 
-CropManipulator::CropManipulator(BBitmap* bm)
+CropManipulator::CropManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -190,9 +190,9 @@ CropManipulator::Draw(BView* view, float mag_scale)
 }
 
 
-BBitmap*
+FlexBitmap*
 CropManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	CropManipulatorSettings* new_settings = dynamic_cast<CropManipulatorSettings*>(set);
 
@@ -215,8 +215,8 @@ CropManipulator::ManipulateBitmap(
 
 	// Create a new bitmap here and copy the appropriate part from original.
 	// Return the new bitmap.
-	BBitmap* new_bitmap;
-	new_bitmap = new BBitmap(BRect(0, 0, right - left, bottom - top), B_RGBA32);
+	FlexBitmap* new_bitmap;
+	new_bitmap = new FlexBitmap(BRect(0, 0, right - left, bottom - top), B_RGBA32);
 	if (new_bitmap->IsValid() == FALSE)
 		throw std::bad_alloc();
 
@@ -308,7 +308,7 @@ CropManipulator::PreviewBitmap(bool, BRegion* updated_region)
 
 
 void
-CropManipulator::SetPreviewBitmap(BBitmap* bm)
+CropManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (bm != NULL) {
 		BRect rect = bm->Bounds();

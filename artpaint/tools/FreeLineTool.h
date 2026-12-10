@@ -11,7 +11,9 @@
 #ifndef FREE_LINE_TOOL_H
 #define FREE_LINE_TOOL_H
 
+
 #include "DrawingTool.h"
+#include "FlexBitmap.h"
 
 
 class BBitmap;

@@ -6,9 +6,11 @@
  * 		Heikki Suhonen <heikki.suhonen@gmail.com>
  *
  */
-#ifndef BRIGHTNESS_H
-#define BRIGHTNESS_H
+#ifndef SATURATION_H
+#define SATURATION_H
 
+
+#include "FlexBitmap.h"
 #include "ManipulatorSettings.h"
 #include "WindowGUIManipulator.h"
 
@@ -48,10 +50,10 @@ public:
 class SaturationManipulatorView;
 
 class SaturationManipulator : public WindowGUIManipulator {
-			BBitmap*	preview_bitmap;
-			BBitmap*	copy_of_the_preview_bitmap;
+			FlexBitmap*	preview_bitmap;
+			FlexBitmap*	copy_of_the_preview_bitmap;
 
-			BBitmap*	luminance_image;
+			FlexBitmap*	luminance_image;
 
 			int32		lowest_available_quality;
 			int32		highest_available_quality;
@@ -70,8 +72,8 @@ class SaturationManipulator : public WindowGUIManipulator {
 
 			Selection*	selection;
 
-			BBitmap*	source_bitmap;
-			BBitmap*	target_bitmap;
+			FlexBitmap*	source_bitmap;
+			FlexBitmap*	target_bitmap;
 			BStatusBar*	progress_bar;
 
 			void		start_threads();
@@ -80,16 +82,16 @@ class SaturationManipulator : public WindowGUIManipulator {
 			int32		thread_function(int32);
 
 
-			void		CalculateLuminanceImage(BBitmap*);
+			void		CalculateLuminanceImage(FlexBitmap*);
 
 public:
-						SaturationManipulator(BBitmap*);
+						SaturationManipulator(FlexBitmap*);
 						~SaturationManipulator();
 
 			int32		PreviewBitmap(bool full_quality = FALSE, BRegion* =NULL);
-			BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*, BStatusBar*);
+			FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*, BStatusBar*);
 			void		Reset();
-			void		SetPreviewBitmap(BBitmap*);
+			void		SetPreviewBitmap(FlexBitmap*);
 			const char*	ReturnHelpString();
 			const char*	ReturnName();
 

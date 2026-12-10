@@ -34,7 +34,7 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap*, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap*, ManipulatorInformer* i)
 {
 	delete i;
 	return new EmbossManipulator();
@@ -54,8 +54,8 @@ EmbossManipulator::EmbossManipulator()
 #define RB (*(spare_bits + spare_bpr + 1))
 
 
-BBitmap*
-EmbossManipulator::ManipulateBitmap(BBitmap* original, BStatusBar* progress_view)
+FlexBitmap*
+EmbossManipulator::ManipulateBitmap(FlexBitmap* original, BStatusBar* progress_view)
 {
 	// We may create another bitmap and return it instead of original, but we may
 	// also do the manipulation on the original and return it. We Should send messages
@@ -81,7 +81,7 @@ EmbossManipulator::ManipulateBitmap(BBitmap* original, BStatusBar* progress_view
 	// the spare-buffer should be 1 pixel larger in each direction than the
 	// actual buffer
 	BRect a_rect = original->Bounds();
-	BBitmap* spare_buffer = DuplicateBitmap(original, -1);
+	FlexBitmap* spare_buffer = DuplicateBitmap(original, -1);
 	// here we should copy the buffer to spare and pad the edges twice
 	int32* buffer_bits = (int32*)original->Bits();
 	int32 buffer_bpr = original->BytesPerRow() / 4;

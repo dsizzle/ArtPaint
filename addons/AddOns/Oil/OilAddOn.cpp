@@ -36,14 +36,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new OilManipulator(bm);
 }
 
 
-OilManipulator::OilManipulator(BBitmap*)
+OilManipulator::OilManipulator(FlexBitmap*)
 	:
 	Manipulator(),
 	selection(NULL)
@@ -51,14 +51,14 @@ OilManipulator::OilManipulator(BBitmap*)
 }
 
 
-BBitmap*
-OilManipulator::ManipulateBitmap(BBitmap* original, BStatusBar* status_bar)
+FlexBitmap*
+OilManipulator::ManipulateBitmap(FlexBitmap* original, BStatusBar* status_bar)
 {
 	BWindow* status_bar_window = NULL;
 	if (status_bar != NULL)
 		status_bar_window = status_bar->Window();
 
-	BBitmap* spare_buffer = DuplicateBitmap(original);
+	FlexBitmap* spare_buffer = DuplicateBitmap(original);
 
 	BitmapDrawer* target = new BitmapDrawer(original);
 	BitmapDrawer* source = new BitmapDrawer(spare_buffer);

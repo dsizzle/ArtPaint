@@ -138,7 +138,7 @@ UndoAction::~UndoAction()
 
 
 status_t
-UndoAction::StoreUndo(BBitmap* bitmap)
+UndoAction::StoreUndo(FlexBitmap* bitmap)
 {
 	bool success = FALSE;
 	int32 tries = 0;
@@ -149,22 +149,22 @@ UndoAction::StoreUndo(BBitmap* bitmap)
 			}
 			if ((type == CHANGE_LAYER_CONTENT_ACTION) || (type == TOOL_ACTION)
 				|| (type == CLEAR_LAYER_ACTION) || (type == MERGE_LAYER_ACTION)) {
-				BBitmap* spare_bitmap = queue->ReturnLayerSpareBitmap(layer_id, bitmap);
+				FlexBitmap* spare_bitmap = queue->ReturnLayerSpareBitmap(layer_id, bitmap);
 				StoreDifferences(spare_bitmap, bitmap, bounding_rect);
 				if (undo_bitmap_count == 0)
 					type = NO_ACTION;
 			} else if (type == ADD_LAYER_ACTION) {
 				queue->ChangeLayerSpareBitmap(layer_id, bitmap);
-				bounding_rect = bitmap->Bounds();
+				bounding_rect = bitmap->RawBounds();
 			} else if (type == DELETE_LAYER_ACTION) {
 				// Store the last version of layer's bitmap here
-				BBitmap* layer_bitmap = queue->ReturnLayerSpareBitmap(layer_id, NULL);
+				FlexBitmap* layer_bitmap = queue->ReturnLayerSpareBitmap(layer_id, NULL);
 				queue->ChangeLayerSpareBitmap(layer_id, NULL);
 				if (layer_bitmap != NULL) {
-					undo_bitmaps = new BBitmap*[1];
+					undo_bitmaps = new FlexBitmap*[1];
 					undo_rects = new BRect[1];
 					undo_bitmaps[0] = layer_bitmap;
-					undo_rects[0] = layer_bitmap->Bounds();
+					undo_rects[0] = layer_bitmap->RawBounds();
 					undo_bitmap_count = 1;
 				}
 				if (undo_bitmap_count == 0)
@@ -176,13 +176,13 @@ UndoAction::StoreUndo(BBitmap* bitmap)
 				// The offset that might also change when size changes should somehow be recorded.
 				// This is very important for the proper scripting of tools.
 				if (bitmap != NULL) {
-					BBitmap* layer_bitmap = queue->ReturnLayerSpareBitmap(layer_id, bitmap);
-					if ((layer_bitmap != NULL) && (layer_bitmap->Bounds() != bitmap->Bounds())) {
+					FlexBitmap* layer_bitmap = queue->ReturnLayerSpareBitmap(layer_id, bitmap);
+					if ((layer_bitmap != NULL) && (layer_bitmap->RawBounds() != bitmap->RawBounds())) {
 						// The size has changed, we store the whole previous image.
-						undo_bitmaps = new BBitmap*[1];
+						undo_bitmaps = new FlexBitmap*[1];
 						undo_rects = new BRect[1];
 						undo_bitmaps[0] = layer_bitmap;
-						undo_rects[0] = layer_bitmap->Bounds();
+						undo_rects[0] = layer_bitmap->RawBounds();
 						queue->ChangeLayerSpareBitmap(layer_id, bitmap);
 						undo_bitmap_count = 1;
 						size_has_changed = TRUE;
@@ -207,8 +207,8 @@ UndoAction::StoreUndo(BBitmap* bitmap)
 }
 
 
-BBitmap*
-UndoAction::ApplyUndo(BBitmap* bitmap, BRect& updated_rect)
+FlexBitmap*
+UndoAction::ApplyUndo(FlexBitmap* bitmap, BRect& updated_rect)
 {
 	try {
 		if (queue == NULL)
@@ -219,27 +219,27 @@ UndoAction::ApplyUndo(BBitmap* bitmap, BRect& updated_rect)
 			if (undo_bitmaps == NULL)
 				return NULL;
 
-			BBitmap* spare_bitmap = queue->ReturnLayerSpareBitmap(layer_id, bitmap);
+			FlexBitmap* spare_bitmap = queue->ReturnLayerSpareBitmap(layer_id, bitmap);
 			updated_rect = RestoreDifference(bitmap, spare_bitmap);
 
 			return bitmap;
 		} else if (type == ADD_LAYER_ACTION) {
 			if (undo_bitmaps == NULL) {
 				// this is an undo, so store the layer
-				undo_bitmaps = new BBitmap*[1];
+				undo_bitmaps = new FlexBitmap*[1];
 				undo_rects = new BRect[1];
 				undo_bitmaps[0] = queue->ReturnLayerSpareBitmap(layer_id, NULL);
-				undo_rects[0] = undo_bitmaps[0]->Bounds();
+				undo_rects[0] = undo_bitmaps[0]->RawBounds();
 				undo_bitmap_count = 1;
 				// Then inform parties that the layer is gone
 				queue->ChangeLayerSpareBitmap(layer_id, NULL);
 
-				updated_rect = undo_bitmaps[0]->Bounds();
+				updated_rect = undo_bitmaps[0]->RawBounds();
 
 				return NULL;
 			} else {
 				// this is a redo, so transfer the layer's image to ImageView and UndoQueue
-				BBitmap* layer_bitmap = undo_bitmaps[0];
+				FlexBitmap* layer_bitmap = undo_bitmaps[0];
 
 				undo_bitmaps[0] = NULL;
 				delete[] undo_bitmaps;
@@ -249,28 +249,28 @@ UndoAction::ApplyUndo(BBitmap* bitmap, BRect& updated_rect)
 				undo_bitmap_count = 0;
 				queue->ChangeLayerSpareBitmap(layer_id, layer_bitmap);
 
-				updated_rect = layer_bitmap->Bounds();
+				updated_rect = layer_bitmap->RawBounds();
 				return layer_bitmap;
 			}
 		} else if (type == DELETE_LAYER_ACTION) {
 			// This is just the opposite of ADD_LAYER_ACTION
 			if (undo_bitmaps == NULL) {
 				// This is a redo, so store the layer again
-				undo_bitmaps = new BBitmap*[1];
+				undo_bitmaps = new FlexBitmap*[1];
 				undo_rects = new BRect[1];
 				undo_bitmaps[0] = queue->ReturnLayerSpareBitmap(layer_id, NULL);
-				undo_rects[0] = undo_bitmaps[0]->Bounds();
+				undo_rects[0] = undo_bitmaps[0]->RawBounds();
 				undo_bitmap_count = 1;
 
 				// Then inform parties that the layer is gone
 				queue->ChangeLayerSpareBitmap(layer_id, NULL);
 
-				updated_rect = undo_bitmaps[0]->Bounds();
+				updated_rect = undo_bitmaps[0]->RawBounds();
 
 				return NULL;
 			} else {
 				// This is an undo, so the layer reappears
-				BBitmap* layer_bitmap = undo_bitmaps[0];
+				FlexBitmap* layer_bitmap = undo_bitmaps[0];
 				undo_bitmaps[0] = NULL;
 				delete[] undo_bitmaps;
 				delete[] undo_rects;
@@ -279,7 +279,7 @@ UndoAction::ApplyUndo(BBitmap* bitmap, BRect& updated_rect)
 				undo_bitmap_count = 0;
 				queue->ChangeLayerSpareBitmap(layer_id, layer_bitmap);
 
-				updated_rect = layer_bitmap->Bounds();
+				updated_rect = layer_bitmap->RawBounds();
 				return layer_bitmap;
 			}
 		} else if (type == MANIPULATOR_ACTION) {
@@ -290,11 +290,11 @@ UndoAction::ApplyUndo(BBitmap* bitmap, BRect& updated_rect)
 			if (size_has_changed) {
 				// Just swap the stored bitmap with the one in the queue
 				// and return the old one.
-				BBitmap* old_bitmap = undo_bitmaps[0];
+				FlexBitmap* old_bitmap = undo_bitmaps[0];
 				undo_bitmaps[0] = queue->ReturnLayerSpareBitmap(layer_id, bitmap);
-				undo_rects[0] = undo_bitmaps[0]->Bounds();
+				undo_rects[0] = undo_bitmaps[0]->RawBounds();
 				queue->ChangeLayerSpareBitmap(layer_id, old_bitmap);
-				updated_rect = old_bitmap->Bounds();
+				updated_rect = old_bitmap->RawBounds();
 				return old_bitmap;
 			} else {
 				// The size has not changed, just copy the differences like in the
@@ -302,9 +302,9 @@ UndoAction::ApplyUndo(BBitmap* bitmap, BRect& updated_rect)
 				if (undo_bitmaps == NULL)
 					return NULL;
 
-				BBitmap* spare_bitmap = queue->ReturnLayerSpareBitmap(layer_id, bitmap);
+				FlexBitmap* spare_bitmap = queue->ReturnLayerSpareBitmap(layer_id, bitmap);
 				RestoreDifference(bitmap, spare_bitmap);
-				updated_rect = bitmap->Bounds();
+				updated_rect = bitmap->RawBounds();
 				return bitmap;
 			}
 		}
@@ -325,17 +325,17 @@ UndoAction::ApplyUndo(BBitmap* bitmap, BRect& updated_rect)
 
 
 void
-UndoAction::StoreDifferences(BBitmap* old, BBitmap* current, BRect area)
+UndoAction::StoreDifferences(FlexBitmap* old, FlexBitmap* current, BRect area)
 {
 	try {
 		area.left = floor(area.left);
 		area.top = floor(area.top);
 		area.right = ceil(area.right);
 		area.bottom = ceil(area.bottom);
-		area = area & old->Bounds();
-		uint32* bits = (uint32*)current->Bits();
-		uint32* old_bits = (uint32*)old->Bits();
-		uint32 bpr = current->BytesPerRow() / 4;
+		area = area & old->RawBounds();
+		uint32* bits = (uint32*)current->RawBits();
+		uint32* old_bits = (uint32*)old->RawBits();
+		uint32 bpr = current->RawBytesPerRow() / current->BytesPerPixel();
 
 		int32 left = (int32)area.left;
 		int32 right = (int32)area.right;
@@ -375,7 +375,7 @@ UndoAction::StoreDifferences(BBitmap* old, BBitmap* current, BRect area)
 		}
 
 		if (difference == GREAT_DIFFERENCE) {
-			BBitmap** new_undo_bitmaps = new BBitmap*[undo_bitmap_count + 1];
+			FlexBitmap** new_undo_bitmaps = new FlexBitmap*[undo_bitmap_count + 1];
 			BRect* new_undo_rects = new BRect[undo_bitmap_count + 1];
 
 			if (undo_bitmaps != NULL) {
@@ -393,18 +393,19 @@ UndoAction::StoreDifferences(BBitmap* old, BBitmap* current, BRect area)
 
 			BRect bitmap_rect = area;
 			bitmap_rect.OffsetTo(0, 0);
-			undo_bitmaps[undo_bitmap_count - 1] = new BBitmap(bitmap_rect, B_RGB32);
+			undo_bitmaps[undo_bitmap_count - 1] = new FlexBitmap(bitmap_rect, B_RGBA32);
 			if (undo_bitmaps[undo_bitmap_count - 1]->IsValid() == FALSE)
 				throw std::bad_alloc();
 
 			undo_rects[undo_bitmap_count - 1] = area;
-			uint32* undo_bits = (uint32*)undo_bitmaps[undo_bitmap_count - 1]->Bits();
+			uint32* undo_bits = (uint32*)undo_bitmaps[undo_bitmap_count - 1]->RawBits();
 			for (int32 y = (int32)area.top; y <= area.bottom; y++) {
 				for (int32 x = (int32)area.left; x <= area.right; x++) {
 					*undo_bits++ = *(old_bits + x + y * bpr);
 					*(old_bits + x + y * bpr) = *(bits + x + y * bpr);
 				}
 			}
+			undo_bitmaps[undo_bitmap_count - 1]->SetOffset(old->Offset());
 		} else if (difference == SLIGHT_DIFFERENCE) {
 			// Here we divide the area into four parts and call this function recursively.
 			// This may be seen as a quadtree-like approach.
@@ -432,18 +433,18 @@ UndoAction::StoreDifferences(BBitmap* old, BBitmap* current, BRect area)
 
 
 BRect
-UndoAction::RestoreDifference(BBitmap* bitmap1, BBitmap* bitmap2)
+UndoAction::RestoreDifference(FlexBitmap* bitmap1, FlexBitmap* bitmap2)
 {
 	BRect bitmap_rect;
-	BRect bounds = bitmap1->Bounds();
-	uint32* bits1 = (uint32*)bitmap1->Bits();
-	uint32 bpr = bitmap1->BytesPerRow() / 4;
-	uint32* bits2 = (uint32*)bitmap2->Bits();
+	BRect bounds = bitmap1->RawBounds();
+	uint32* bits1 = (uint32*)bitmap1->RawBits();
+	uint32 bpr = bitmap1->RawBytesPerRow() / bitmap1->BytesPerPixel();
+	uint32* bits2 = (uint32*)bitmap2->RawBits();
 
 	BRect updated_rect(1000000, 1000000, -1000000, -1000000);
 
 	for (int32 i = 0; i < undo_bitmap_count; i++) {
-		uint32* undo_bits = (uint32*)undo_bitmaps[i]->Bits();
+		uint32* undo_bits = (uint32*)undo_bitmaps[i]->RawBits();
 		uint32 spare_value;
 		bitmap_rect = undo_rects[i];
 		updated_rect.left = min_c(updated_rect.left, bitmap_rect.left);

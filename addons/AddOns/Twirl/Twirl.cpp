@@ -39,14 +39,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new TwirlManipulator(bm);
 }
 
 
-TwirlManipulator::TwirlManipulator(BBitmap* bm)
+TwirlManipulator::TwirlManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -94,9 +94,9 @@ TwirlManipulator::MouseDown(BPoint point, uint32, BView*, bool first_click)
 }
 
 
-BBitmap*
+FlexBitmap*
 TwirlManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	TwirlManipulatorSettings* new_settings = dynamic_cast<TwirlManipulatorSettings*>(set);
 
@@ -106,9 +106,9 @@ TwirlManipulator::ManipulateBitmap(
 	if (original == NULL)
 		return NULL;
 
-	BBitmap* source_bitmap;
-	BBitmap* target_bitmap;
-	BBitmap* new_bitmap;
+	FlexBitmap* source_bitmap;
+	FlexBitmap* target_bitmap;
+	FlexBitmap* new_bitmap;
 
 	if (original == preview_bitmap) {
 		target_bitmap = original;
@@ -403,7 +403,7 @@ TwirlManipulator::PreviewBitmap(bool full_quality, BRegion* updated_region)
 
 
 void
-TwirlManipulator::SetPreviewBitmap(BBitmap* bm)
+TwirlManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (preview_bitmap != bm) {
 		delete copy_of_the_preview_bitmap;

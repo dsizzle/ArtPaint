@@ -12,6 +12,8 @@
 #include <Rect.h>
 #include <Bitmap.h>
 
+
+#include "FlexBitmap.h"
 #include "PixelOperations.h"
 
 
@@ -29,7 +31,7 @@ class BitmapDrawer {
 	float		MaximumCrossingPoint(BPoint&, BPoint&, int32);
 
 public:
-				BitmapDrawer(BBitmap*);
+				BitmapDrawer(FlexBitmap*);
 
 	status_t	DrawHairLine(BPoint, BPoint, uint32,
 					bool anti_alias = TRUE, Selection* sel = NULL,
@@ -44,7 +46,7 @@ public:
 					bool anti_alias = TRUE, Selection* sel = NULL,
 					float angle = 0,
 					uint32 (*composite_func)(uint32, uint32) = src_over_fixed);
-	status_t	DrawBitmap(BBitmap*, BRect, BRect, bool use_alpha = TRUE);
+	status_t	DrawBitmap(FlexBitmap*, BRect, BRect, bool use_alpha = TRUE);
 
 	status_t	DrawConvexPolygon(BPoint*, int32, uint32, bool fill = TRUE,
 					bool anti_alias = TRUE);

@@ -11,7 +11,9 @@
 #ifndef RECTANGLE_TOOL_H
 #define RECTANGLE_TOOL_H
 
+
 #include "DrawingTool.h"
+#include "FlexBitmap.h"
 #include "ToolEventAdapter.h"
 
 

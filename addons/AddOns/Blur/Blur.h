@@ -9,6 +9,8 @@
 #ifndef COLOR_BALANCE_H
 #define COLOR_BALANCE_H
 
+
+#include "FlexBitmap.h"
 #include "ManipulatorSettings.h"
 #include "WindowGUIManipulator.h"
 
@@ -56,9 +58,9 @@ class BlurManipulatorView;
 
 
 class BlurManipulator : public WindowGUIManipulator {
-	BBitmap*	preview_bitmap;
-	BBitmap*	wide_copy_of_the_preview_bitmap;
-	BBitmap*	tall_copy_of_the_preview_bitmap;
+	FlexBitmap*	preview_bitmap;
+	FlexBitmap*	wide_copy_of_the_preview_bitmap;
+	FlexBitmap*	tall_copy_of_the_preview_bitmap;
 
 // These variables will be used by the threads that calculate the Blur
 // The threads take a local copy of these when they start.
@@ -92,14 +94,14 @@ BlurManipulatorSettings	previous_settings;
 BlurManipulatorView		*config_view;
 
 public:
-				BlurManipulator(BBitmap*);
+				BlurManipulator(FlexBitmap*);
 				~BlurManipulator();
 
-	BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*, BStatusBar*);
+	FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*, BStatusBar*);
 	BView*		MakeConfigurationView(const BMessenger& target);
 	int32		PreviewBitmap(bool full_quality = FALSE, BRegion* =NULL);
 	void		Reset();
-	void		SetPreviewBitmap(BBitmap*);
+	void		SetPreviewBitmap(FlexBitmap*);
 
 	const char*	ReturnHelpString();
 	const char*	ReturnName();

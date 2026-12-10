@@ -11,7 +11,9 @@
 #ifndef HAIRY_BRUSH_TOOL_H
 #define HAIRY_BRUSH_TOOL_H
 
+
 #include "DrawingTool.h"
+#include "FlexBitmap.h"
 
 
 class BSlider;

@@ -429,13 +429,13 @@ FillTool::GradientFill(
 	if (window == NULL)
 		return BPoint(-1, -1);
 
-	BBitmap* bitmap = view->ReturnImage()->ReturnActiveBitmap();
+	FlexBitmap* bitmap = view->ReturnImage()->ReturnActiveBitmap();
 	BRect bitmap_bounds = bitmap->Bounds();
 	bitmap_bounds.OffsetTo(BPoint(0, 0));
 
-	BBitmap* srcBuffer = new BBitmap(bitmap);
+	FlexBitmap* srcBuffer = new FlexBitmap(bitmap);
 
-	BBitmap* tmpBuffer = new BBitmap(bitmap);
+	FlexBitmap* tmpBuffer = new FlexBitmap(bitmap);
 	BitmapDrawer* drawer = new BitmapDrawer(tmpBuffer);
 	union color_conversion clear_color;
 	clear_color.word = 0xFFFFFFFF;
@@ -536,7 +536,7 @@ FillTool::GradientFill(
 					// calculates the preview in real time for some bitmap that is quite small
 					// (about 200x200 pixels maximum). Then the gradient would be copied to bitmap
 					// using some specialized function.
-					BitmapUtilities::ClearBitmap(tmpBuffer, clear_color.word);
+					BitmapUtilities::ClearBitmap(tmpBuffer->Bitmap(), clear_color.word);
 
 					if (fToolSettings.shape == GRADIENT_CONIC) {
 						FillGradientConic(drawer, binary_map, start, new_point,
@@ -554,7 +554,7 @@ FillTool::GradientFill(
 
 					bitmap->Lock();
 					BitmapUtilities::CompositeBitmapOnSource(
-						bitmap, srcBuffer, tmpBuffer, bitmap_bounds, src_over_fixed);
+						bitmap->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), bitmap_bounds, src_over_fixed);
 					bitmap->Unlock();
 
 					imageUpdater->AddRect(bitmap_bounds);
@@ -565,7 +565,7 @@ FillTool::GradientFill(
 			snooze(20 * 1000);
 		}
 
-		BitmapUtilities::ClearBitmap(tmpBuffer, clear_color.word);
+		BitmapUtilities::ClearBitmap(tmpBuffer->Bitmap(), clear_color.word);
 
 		// Here calculate the final gradient.
 		if (fToolSettings.shape == GRADIENT_CONIC) {
@@ -584,7 +584,7 @@ FillTool::GradientFill(
 		// Update the image-view.
 		bitmap->Lock();
 		BitmapUtilities::CompositeBitmapOnSource(
-			bitmap, srcBuffer, tmpBuffer, bitmap_bounds, src_over_fixed);
+			bitmap->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), bitmap_bounds, src_over_fixed);
 		bitmap->Unlock();
 
 		delete binary_map;

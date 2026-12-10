@@ -34,14 +34,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new GrayscaleAddOnManipulator(bm);
 }
 
 
-GrayscaleAddOnManipulator::GrayscaleAddOnManipulator(BBitmap*)
+GrayscaleAddOnManipulator::GrayscaleAddOnManipulator(FlexBitmap*)
 	:
 	Manipulator(),
 	selection(NULL)
@@ -49,8 +49,8 @@ GrayscaleAddOnManipulator::GrayscaleAddOnManipulator(BBitmap*)
 }
 
 
-BBitmap*
-GrayscaleAddOnManipulator::ManipulateBitmap(BBitmap* original, BStatusBar* status_bar)
+FlexBitmap*
+GrayscaleAddOnManipulator::ManipulateBitmap(FlexBitmap* original, BStatusBar* status_bar)
 {
 	// We may create another bitmap and return it instead of original, but we may
 	// also do the manipulation on the original and return it. We Should send messages

@@ -9,11 +9,14 @@
 #ifndef ENHANCE_EDGES_H
 #define ENHANCE_EDGES_H
 
+
+#include "FlexBitmap.h"
 #include "Manipulator.h"
 
+
 class EnhanceEdgesManipulator : public Manipulator {
-		BBitmap*	source_bitmap;
-		BBitmap*	target_bitmap;
+		FlexBitmap*	source_bitmap;
+		FlexBitmap*	target_bitmap;
 		BStatusBar*	progress_bar;
 		Selection*	selection;
 
@@ -24,7 +27,7 @@ static	int32		thread_entry(void*);
 public:
 					EnhanceEdgesManipulator();
 
-		BBitmap*	ManipulateBitmap(BBitmap*, BStatusBar*);
+		FlexBitmap*	ManipulateBitmap(FlexBitmap*, BStatusBar*);
 		const char*	ReturnHelpString();
 		const char*	ReturnName();
 		void		SetSelection(Selection* new_selection)

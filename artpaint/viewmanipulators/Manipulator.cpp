@@ -39,17 +39,17 @@ Manipulator::Manipulator()
 }
 
 
-BBitmap*
-Manipulator::DuplicateBitmap(BBitmap* source, int32 inset, bool acceptViews)
+FlexBitmap*
+Manipulator::DuplicateBitmap(FlexBitmap* source, int32 inset, bool acceptViews)
 {
 	if (inset == 0)
-		return (new (std::nothrow) BBitmap(source, acceptViews));
+		return (new (std::nothrow) FlexBitmap(source, acceptViews));
 
 	BRect sourceBounds = source->Bounds();
 	BRect targetBounds = sourceBounds;
 	targetBounds.InsetBy(inset, inset);
 
-	BBitmap* target = new (std::nothrow) BBitmap(targetBounds, B_RGB32, acceptViews);
+	FlexBitmap* target = new (std::nothrow) FlexBitmap(targetBounds, B_RGB32, acceptViews);
 	if (!target || !target->IsValid()) {
 		delete target;
 		return NULL;
@@ -57,7 +57,7 @@ Manipulator::DuplicateBitmap(BBitmap* source, int32 inset, bool acceptViews)
 
 	uint32* targetBits = (uint32*)target->Bits();
 	uint32* sourceBits = (uint32*)source->Bits();
-	uint32 sourceBpr = source->BytesPerRow() / 4;
+	uint32 sourceBpr = source->RawBytesPerRow() / source->BytesPerPixel();
 
 	if (inset > 0) {
 		// Just leave some of the edge away from the target

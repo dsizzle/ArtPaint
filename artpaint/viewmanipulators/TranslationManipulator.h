@@ -9,7 +9,9 @@
 #ifndef TRANSLATION_MANIPULATOR_H
 #define TRANSLATION_MANIPULATOR_H
 
+
 #include "Cursors.h"
+#include "FlexBitmap.h"
 #include "ManipulatorSettings.h"
 #include "WindowGUIManipulator.h"
 
@@ -28,11 +30,11 @@ using ArtPaint::Interface::NumberControl;
 
 
 class TranslationManipulator : public WindowGUIManipulator {
-			BBitmap*	ManipulateBitmap(BBitmap* b, BStatusBar* stb)
+			FlexBitmap*	ManipulateBitmap(FlexBitmap* b, BStatusBar* stb)
 							{ return WindowGUIManipulator::ManipulateBitmap(b, stb); }
 
-			BBitmap*	preview_bitmap;
-			BBitmap*	copy_of_the_preview_bitmap;
+			FlexBitmap*	preview_bitmap;
+			FlexBitmap*	copy_of_the_preview_bitmap;
 
 			int32		previous_x_translation;
 			int32		previous_y_translation;
@@ -53,15 +55,15 @@ class TranslationManipulator : public WindowGUIManipulator {
 			bool		transform_selection_only;
 
 public:
-						TranslationManipulator(BBitmap*);
+						TranslationManipulator(FlexBitmap*);
 						~TranslationManipulator();
 
 			void		MouseDown(BPoint, uint32, BView*, bool);
 
-			BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap *original, BStatusBar*);
+			FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap *original, BStatusBar*);
 			int32		PreviewBitmap(bool full_quality = FALSE, BRegion* updated_region = NULL);
 			BView*		MakeConfigurationView(const BMessenger& target);
-			void		SetPreviewBitmap(BBitmap*);
+			void		SetPreviewBitmap(FlexBitmap*);
 			void		Reset();
 
 			const char*	ReturnName();

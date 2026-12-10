@@ -42,7 +42,7 @@
 using ArtPaint::Interface::NumberControl;
 
 
-ScaleCanvasManipulator::ScaleCanvasManipulator(BBitmap* bm)
+ScaleCanvasManipulator::ScaleCanvasManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -70,9 +70,9 @@ ScaleCanvasManipulator::~ScaleCanvasManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 ScaleCanvasManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	ScaleCanvasManipulatorSettings* new_settings
 		= dynamic_cast<ScaleCanvasManipulatorSettings*>(set);
@@ -114,13 +114,13 @@ ScaleCanvasManipulator::ManipulateBitmap(
 	BMessage progress_message = BMessage(B_UPDATE_STATUS_BAR);
 	progress_message.AddFloat("delta", 0.0);
 
-	BBitmap* scale_x_bitmap = NULL;
-	BBitmap* scale_y_bitmap = NULL;
+	FlexBitmap* scale_x_bitmap = NULL;
+	FlexBitmap* scale_y_bitmap = NULL;
 
 	if (new_width != starting_width) {
 		float bitmapWidth = new_width;
 		float bitmapHeight = starting_height;
-		scale_x_bitmap = new BBitmap(BRect(0, 0, bitmapWidth, bitmapHeight), B_RGBA32);
+		scale_x_bitmap = new FlexBitmap(BRect(0, 0, bitmapWidth, bitmapHeight), B_RGBA32);
 		if (scale_x_bitmap->IsValid() == FALSE)
 			throw std::bad_alloc();
 
@@ -142,7 +142,7 @@ ScaleCanvasManipulator::ManipulateBitmap(
 		}
 		if (diff != 1) {
 			ScaleUtilities::ScaleHorizontally(target_bpr, starting_height, BPoint(left, top),
-				original, scale_x_bitmap, diff, method);
+				original->Bitmap(), scale_x_bitmap->Bitmap(), diff, method);
 		} else {
 			for (int32 y = 0; y <= starting_height; y++) {
 				uint32* src_bits = source_bits + y * source_bpr;
@@ -164,7 +164,7 @@ ScaleCanvasManipulator::ManipulateBitmap(
 		float bitmapWidth = new_width;
 		float bitmapHeight = new_height;
 
-		scale_y_bitmap = new BBitmap(BRect(0, 0, bitmapWidth, bitmapHeight), B_RGBA32);
+		scale_y_bitmap = new FlexBitmap(BRect(0, 0, bitmapWidth, bitmapHeight), B_RGBA32);
 		if (scale_y_bitmap->IsValid() == FALSE)
 			throw std::bad_alloc();
 
@@ -193,7 +193,7 @@ ScaleCanvasManipulator::ManipulateBitmap(
 
 		if (diff != 1) {
 			ScaleUtilities::ScaleVertically(new_width, new_height, BPoint(left, top),
-				scale_x_bitmap, scale_y_bitmap, diff, method);
+				scale_x_bitmap->Bitmap(), scale_y_bitmap->Bitmap(), diff, method);
 		} else {
 			for (int32 y = 0; y <= bottom; y++) {
 				uint32* src_bits = source_bits + y * source_bpr;
@@ -357,7 +357,7 @@ ScaleCanvasManipulator::Reset()
 
 
 void
-ScaleCanvasManipulator::SetPreviewBitmap(BBitmap* bitmap)
+ScaleCanvasManipulator::SetPreviewBitmap(FlexBitmap* bitmap)
 {
 	if (bitmap) {
 		original_left = bitmap->Bounds().left;

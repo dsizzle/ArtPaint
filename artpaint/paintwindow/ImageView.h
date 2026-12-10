@@ -11,6 +11,7 @@
 
 
 #include "FileIdentificationStrings.h"
+#include "FlexBitmap.h"
 
 
 #include <Cursor.h>

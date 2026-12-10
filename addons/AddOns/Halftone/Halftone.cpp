@@ -34,7 +34,7 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap*, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap*, ManipulatorInformer* i)
 {
 	return new Halftone(i);
 }
@@ -183,8 +183,8 @@ Halftone::~Halftone()
 }
 
 
-BBitmap*
-Halftone::ManipulateBitmap(BBitmap* original, BStatusBar* status_bar)
+FlexBitmap*
+Halftone::ManipulateBitmap(FlexBitmap* original, BStatusBar* status_bar)
 {
 	return round_dot_halftone(original, selection, status_bar);
 }
@@ -204,8 +204,8 @@ Halftone::ReturnName()
 }
 
 
-BBitmap*
-Halftone::round_dot_halftone(BBitmap* original, Selection* selection, BStatusBar* status_bar)
+FlexBitmap*
+Halftone::round_dot_halftone(FlexBitmap* original, Selection* selection, BStatusBar* status_bar)
 {
 	if (original == NULL)
 		return NULL;
@@ -292,8 +292,8 @@ Halftone::round_dot_halftone(BBitmap* original, Selection* selection, BStatusBar
 }
 
 
-BBitmap*
-Halftone::diagonal_line_halftone(BBitmap* original, Selection* selection, BStatusBar* status_bar)
+FlexBitmap*
+Halftone::diagonal_line_halftone(FlexBitmap* original, Selection* selection, BStatusBar* status_bar)
 {
 	if (original == NULL)
 		return NULL;
@@ -380,8 +380,8 @@ Halftone::diagonal_line_halftone(BBitmap* original, Selection* selection, BStatu
 }
 
 
-BBitmap*
-Halftone::ordered_dither_halftone(BBitmap* original, Selection* selection, BStatusBar* status_bar)
+FlexBitmap*
+Halftone::ordered_dither_halftone(FlexBitmap* original, Selection* selection, BStatusBar* status_bar)
 {
 	if (original == NULL)
 		return NULL;
@@ -468,8 +468,8 @@ Halftone::ordered_dither_halftone(BBitmap* original, Selection* selection, BStat
 }
 
 
-BBitmap*
-Halftone::fs_dither_halftone(BBitmap* original, Selection* selection, BStatusBar* status_bar)
+FlexBitmap*
+Halftone::fs_dither_halftone(FlexBitmap* original, Selection* selection, BStatusBar* status_bar)
 {
 	if (original == NULL)
 		return NULL;
@@ -565,9 +565,9 @@ Halftone::fs_dither_halftone(BBitmap* original, Selection* selection, BStatusBar
 }
 
 
-BBitmap*
+FlexBitmap*
 Halftone::ncandidate_dither_halftone(
-	BBitmap* original, Selection* selection, BStatusBar* status_bar)
+	FlexBitmap* original, Selection* selection, BStatusBar* status_bar)
 {
 	if (original == NULL)
 		return NULL;

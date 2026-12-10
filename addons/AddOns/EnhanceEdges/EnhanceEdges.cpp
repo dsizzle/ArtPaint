@@ -34,7 +34,7 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap*, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap*, ManipulatorInformer* i)
 {
 	delete i; // This should be deleted if it is not needed
 	return new EnhanceEdgesManipulator();
@@ -50,8 +50,8 @@ EnhanceEdgesManipulator::EnhanceEdgesManipulator()
 }
 
 
-BBitmap*
-EnhanceEdgesManipulator::ManipulateBitmap(BBitmap* original, BStatusBar* status_bar)
+FlexBitmap*
+EnhanceEdgesManipulator::ManipulateBitmap(FlexBitmap* original, BStatusBar* status_bar)
 {
 	/*
 		This function will first copy the original and then calculate the effect from the copy
@@ -69,7 +69,7 @@ EnhanceEdgesManipulator::ManipulateBitmap(BBitmap* original, BStatusBar* status_
 		threads we can record it to non-static attributes in this class.
 	*/
 
-	BBitmap* duplicate;
+	FlexBitmap* duplicate;
 	try {
 		// Make the duplicate 1 larger than the original. This allows the
 		// convolution to work properly.

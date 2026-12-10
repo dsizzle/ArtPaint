@@ -39,14 +39,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new GaussianBlurManipulator(bm);
 }
 
 
-GaussianBlurManipulator::GaussianBlurManipulator(BBitmap* bm)
+GaussianBlurManipulator::GaussianBlurManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -77,9 +77,9 @@ GaussianBlurManipulator::~GaussianBlurManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 GaussianBlurManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	GaussianBlurManipulatorSettings* new_settings
 		= dynamic_cast<GaussianBlurManipulatorSettings*>(set);
@@ -98,7 +98,7 @@ GaussianBlurManipulator::ManipulateBitmap(
 		target_bitmap = original;
 	} else {
 		source_bitmap = original;
-		target_bitmap = new BBitmap(original->Bounds(), B_RGB32, FALSE);
+		target_bitmap = new FlexBitmap(original->Bounds(), B_RGB32, FALSE);
 	}
 
 	current_resolution = 1;
@@ -132,7 +132,7 @@ GaussianBlurManipulator::PreviewBitmap(bool full_quality, BRegion* updated_regio
 		if (selection->IsEmpty()) {
 			updated_region->Set(preview_bitmap->Bounds());
 			Reset();
-			ipLibrary->gaussian_blur(preview_bitmap, settings.blur, processor_count);
+			ipLibrary->gaussian_blur(preview_bitmap->Bitmap(), settings.blur, processor_count);
 		} else {
 			BRect selection_bounds = selection->GetBoundingRect();
 
@@ -181,7 +181,7 @@ GaussianBlurManipulator::PreviewBitmap(bool full_quality, BRegion* updated_regio
 
 
 void
-GaussianBlurManipulator::SetPreviewBitmap(BBitmap* bm)
+GaussianBlurManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (preview_bitmap != bm) {
 		delete copy_of_the_preview_bitmap;

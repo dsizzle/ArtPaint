@@ -37,14 +37,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new BrightnessManipulator(bm);
 }
 
 
-BrightnessManipulator::BrightnessManipulator(BBitmap* bm)
+BrightnessManipulator::BrightnessManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -66,9 +66,9 @@ BrightnessManipulator::~BrightnessManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 BrightnessManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	BrightnessManipulatorSettings* new_settings = dynamic_cast<BrightnessManipulatorSettings*>(set);
 
@@ -86,7 +86,7 @@ BrightnessManipulator::ManipulateBitmap(
 		target_bitmap = original;
 	} else {
 		source_bitmap = original;
-		target_bitmap = new BBitmap(original->Bounds(), B_RGB32, FALSE);
+		target_bitmap = new FlexBitmap(original->Bounds(), B_RGB32, FALSE);
 	}
 
 	current_resolution = 1;
@@ -287,7 +287,7 @@ BrightnessManipulator::thread_function(int32 thread_number)
 
 
 void
-BrightnessManipulator::SetPreviewBitmap(BBitmap* bm)
+BrightnessManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (preview_bitmap != bm) {
 		delete copy_of_the_preview_bitmap;

@@ -11,7 +11,9 @@
 #ifndef TRANSPARENCY_TOOL_H
 #define TRANSPARENCY_TOOL_H
 
+
 #include "DrawingTool.h"
+#include "FlexBitmap.h"
 
 
 class BCheckBox;

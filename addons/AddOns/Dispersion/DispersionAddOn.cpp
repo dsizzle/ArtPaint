@@ -39,14 +39,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new DispersionManipulator(bm);
 }
 
 
-DispersionManipulator::DispersionManipulator(BBitmap*)
+DispersionManipulator::DispersionManipulator(FlexBitmap*)
 	:
 	Manipulator(),
 	selection(NULL)
@@ -54,14 +54,14 @@ DispersionManipulator::DispersionManipulator(BBitmap*)
 }
 
 
-BBitmap*
-DispersionManipulator::ManipulateBitmap(BBitmap* original, BStatusBar* status_bar)
+FlexBitmap*
+DispersionManipulator::ManipulateBitmap(FlexBitmap* original, BStatusBar* status_bar)
 {
 	BWindow* status_bar_window = NULL;
 	if (status_bar != NULL)
 		status_bar_window = status_bar->Window();
 
-	BBitmap* spare_buffer = DuplicateBitmap(original);
+	FlexBitmap* spare_buffer = DuplicateBitmap(original);
 	BitmapDrawer* target = new BitmapDrawer(original);
 
 	int32 width = original->Bounds().Width() + 1;

@@ -38,14 +38,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new BlurManipulator(bm);
 }
 
 
-BlurManipulator::BlurManipulator(BBitmap* bm)
+BlurManipulator::BlurManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -78,9 +78,9 @@ BlurManipulator::~BlurManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 BlurManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	BlurManipulatorSettings* new_settings = dynamic_cast<BlurManipulatorSettings*>(set);
 
@@ -418,7 +418,7 @@ BlurManipulator::HorizontalBlur(int32 thread_number)
 
 
 void
-BlurManipulator::SetPreviewBitmap(BBitmap* bm)
+BlurManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (bm != preview_bitmap) {
 		if (wide_copy_of_the_preview_bitmap != NULL) {
@@ -434,13 +434,13 @@ BlurManipulator::SetPreviewBitmap(BBitmap* bm)
 			BRect bounds = preview_bitmap->Bounds();
 			bounds.InsetBy(0, -MAX_BLUR_AMOUNT);
 			bounds.OffsetTo(0, 0);
-			tall_copy_of_the_preview_bitmap = new BBitmap(bounds, B_RGB32);
+			tall_copy_of_the_preview_bitmap = new FlexBitmap(bounds, B_RGB32);
 			if (tall_copy_of_the_preview_bitmap->IsValid() == FALSE)
 				throw std::bad_alloc();
 
 			bounds.InsetBy(-MAX_BLUR_AMOUNT, MAX_BLUR_AMOUNT);
 			bounds.OffsetTo(0, 0);
-			wide_copy_of_the_preview_bitmap = new BBitmap(bounds, B_RGB32);
+			wide_copy_of_the_preview_bitmap = new FlexBitmap(bounds, B_RGB32);
 			if (wide_copy_of_the_preview_bitmap->IsValid() == FALSE) {
 				delete tall_copy_of_the_preview_bitmap;
 				throw std::bad_alloc();

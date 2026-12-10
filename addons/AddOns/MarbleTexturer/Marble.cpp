@@ -37,7 +37,7 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap*, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap*, ManipulatorInformer* i)
 {
 	return new MarbleManipulator(i);
 }
@@ -59,8 +59,8 @@ MarbleManipulator::~MarbleManipulator()
 }
 
 
-BBitmap*
-MarbleManipulator::ManipulateBitmap(BBitmap* original, BStatusBar* status_bar)
+FlexBitmap*
+MarbleManipulator::ManipulateBitmap(FlexBitmap* original, BStatusBar* status_bar)
 {
 	BStopWatch watch("PerlinMarble");
 

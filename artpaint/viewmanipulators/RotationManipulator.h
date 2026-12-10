@@ -9,12 +9,16 @@
 #ifndef	ROTATION_MANIPULATOR_H
 #define	ROTATION_MANIPULATOR_H
 
+
 #include "Cursors.h"
+#include "FlexBitmap.h"
 #include "ManipulatorSettings.h"
 #include "Selection.h"
 #include "WindowGUIManipulator.h"
 
+
 #include <Messenger.h>
+
 
 class BTextControl;
 class HSPolygon;
@@ -40,11 +44,11 @@ public:
 	-180˚ and +180. Negative angles are clockwise and positive counterclockwise.
 */
 class RotationManipulator: public WindowGUIManipulator {
-		BBitmap*	ManipulateBitmap(BBitmap* b, BStatusBar* stb)
+		FlexBitmap*	ManipulateBitmap(FlexBitmap* b, BStatusBar* stb)
 						{ return WindowGUIManipulator::ManipulateBitmap(b, stb); }
 
-		BBitmap* 	copy_of_the_preview_bitmap;
-		BBitmap* 	preview_bitmap;
+		FlexBitmap* 	copy_of_the_preview_bitmap;
+		FlexBitmap* 	preview_bitmap;
 
 		float		previous_angle;
 		float		starting_angle;
@@ -66,15 +70,15 @@ class RotationManipulator: public WindowGUIManipulator {
 		bool		transform_selection_only;
 
 public:
-					RotationManipulator(BBitmap*);
+					RotationManipulator(FlexBitmap*);
 					~RotationManipulator();
 
-		void		SetPreviewBitmap(BBitmap*);
+		void		SetPreviewBitmap(FlexBitmap*);
 
 		BRegion		Draw(BView*, float);
 		void		MouseDown(BPoint, uint32, BView*, bool);
 
-		BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*, BStatusBar*);
+		FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*, BStatusBar*);
 		int32		PreviewBitmap(bool full_quality = FALSE, BRegion* updated_region = NULL);
 		void		Reset();
 

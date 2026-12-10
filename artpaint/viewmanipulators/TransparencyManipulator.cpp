@@ -28,7 +28,7 @@
 #define B_TRANSLATION_CONTEXT "Manipulators"
 
 
-TransparencyManipulator::TransparencyManipulator(BBitmap* bm)
+TransparencyManipulator::TransparencyManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	ImageAdapter(),
@@ -64,9 +64,9 @@ TransparencyManipulator::~TransparencyManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 TransparencyManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	return NULL;
 }
@@ -104,7 +104,7 @@ TransparencyManipulator::PreviewBitmap(bool full_quality, BRegion* updated_regio
 
 
 void
-TransparencyManipulator::SetPreviewBitmap(BBitmap* bm)
+TransparencyManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (image) {
 		original_transparency_coefficient = image->ReturnActiveLayer()->GetTransparency();

@@ -9,6 +9,8 @@
 #ifndef OIL_ADD_ON_H
 #define OIL_ADD_ON_H
 
+
+#include "FlexBitmap.h"
 #include "Manipulator.h"
 
 
@@ -16,9 +18,9 @@ class OilManipulator : public Manipulator {
 	Selection*	selection;
 
 public:
-				OilManipulator(BBitmap*);
+				OilManipulator(FlexBitmap*);
 
-	BBitmap*	ManipulateBitmap(BBitmap*, BStatusBar*);
+	FlexBitmap*	ManipulateBitmap(FlexBitmap*, BStatusBar*);
 	const char*	ReturnHelpString();
 	const char*	ReturnName();
 	void		SetSelection(Selection* new_selection)

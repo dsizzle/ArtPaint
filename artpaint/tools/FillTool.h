@@ -11,7 +11,9 @@
 #ifndef FILL_TOOL_H
 #define FILL_TOOL_H
 
+
 #include "DrawingTool.h"
+#include "FlexBitmap.h"
 
 
 class BCheckBox;
@@ -62,7 +64,7 @@ private:
 			uint32				gradient_color1;
 			uint32				gradient_color2;
 
-			BBitmap*			filled_bitmap;
+			FlexBitmap*			filled_bitmap;
 			BBitmap*			binary_fill_map;
 
 			status_t			NormalFill(ImageView*, uint32, BPoint, Selection* = NULL);

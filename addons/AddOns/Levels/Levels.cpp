@@ -88,14 +88,14 @@ using ArtPaint::Interface::NumberControl;
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new LevelsManipulator(bm);
 }
 
 
-LevelsManipulator::LevelsManipulator(BBitmap* bm)
+LevelsManipulator::LevelsManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -129,9 +129,9 @@ LevelsManipulator::~LevelsManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 LevelsManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	LevelsManipulatorSettings* new_settings = dynamic_cast<LevelsManipulatorSettings*>(set);
 
@@ -149,7 +149,7 @@ LevelsManipulator::ManipulateBitmap(
 		target_bitmap = original;
 	} else {
 		source_bitmap = original;
-		target_bitmap = new BBitmap(original->Bounds(), B_RGB32, FALSE);
+		target_bitmap = new FlexBitmap(original->Bounds(), B_RGB32, FALSE);
 	}
 
 	current_resolution = 1;
@@ -450,7 +450,7 @@ LevelsManipulator::thread_function(int32 thread_number)
 
 
 void
-LevelsManipulator::SetPreviewBitmap(BBitmap* bm)
+LevelsManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (preview_bitmap != bm) {
 		delete copy_of_the_preview_bitmap;
@@ -986,7 +986,7 @@ LevelsManipulatorView::ChangeSettings(ManipulatorSettings* set)
 
 
 void
-LevelsManipulatorView::SetBitmap(BBitmap* newBitmap)
+LevelsManipulatorView::SetBitmap(FlexBitmap* newBitmap)
 {
 	if (newBitmap != NULL) {
 		analyzedBitmap = newBitmap;

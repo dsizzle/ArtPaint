@@ -11,6 +11,8 @@
 #ifndef AIR_BRUSH_TOOL_H
 #define AIR_BRUSH_TOOL_H
 
+
+#include "FlexBitmap.h"
 #include "DrawingTool.h"
 
 

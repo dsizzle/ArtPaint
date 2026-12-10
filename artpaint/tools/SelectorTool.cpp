@@ -100,7 +100,7 @@ SelectorTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint view
 		addSelection = false;
 	else
 		addSelection = true;
-	BBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
+	FlexBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
 	window->Unlock();
 
 	ImageUpdater* imageUpdater = new ImageUpdater(view, 2000);
@@ -112,7 +112,7 @@ SelectorTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint view
 		}
 
 		IntelligentPathFinder* path_finder
-			= new IntelligentPathFinder(view->ReturnImage()->ReturnActiveBitmap());
+			= new IntelligentPathFinder(view->ReturnImage()->ReturnActiveBitmap()->Bitmap());
 		HSPolygon* the_polygon = new HSPolygon(&point, 1);
 		BPolygon* active_view_polygon = NULL;
 
@@ -272,7 +272,7 @@ SelectorTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint view
 		HSPolygon* poly = new HSPolygon(selectionPoints, numPoints, HS_POLYGON_CLOCKWISE);
 		selection->AddSelection(poly, addSelection);
 	} else if (fToolSettings.shape == HS_MAGIC_WAND) {
-		BBitmap* original_bitmap = view->ReturnImage()->ReturnActiveBitmap();
+		FlexBitmap* original_bitmap = view->ReturnImage()->ReturnActiveBitmap();
 		BBitmap* selection_map;
 		// We use a fill-tool to select the area:
 		BitmapDrawer* drawer = new BitmapDrawer(original_bitmap);
@@ -353,13 +353,13 @@ SelectorTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint view
 
 		if (fToolSettings.shape == HS_CIRCLE) {
 			BBitmap* selection_map;
-			BBitmap* draw_map
-				= new BBitmap(view->ReturnImage()->ReturnActiveBitmap()->Bounds(), B_RGBA32);
+			FlexBitmap* draw_map
+				= new FlexBitmap(view->ReturnImage()->ReturnActiveBitmap()->Bounds(), B_RGBA32);
 			memset(draw_map->Bits(), 0x00, draw_map->BitsLength());
 			// We use a fill-tool to select the area:
 			BitmapDrawer* drawer = new BitmapDrawer(draw_map);
 			drawer->DrawEllipse(new_rect, 0xFFFFFFFF, TRUE, FALSE);
-			selection_map = BitmapUtilities::ConvertColorSpace(draw_map, B_GRAY8);
+			selection_map = BitmapUtilities::ConvertColorSpace(draw_map->Bitmap(), B_GRAY8);
 			selection->AddSelection(selection_map, addSelection);
 			delete drawer;
 			delete selection_map;

@@ -38,14 +38,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new SharpnessManipulator(bm);
 }
 
 
-SharpnessManipulator::SharpnessManipulator(BBitmap* bm)
+SharpnessManipulator::SharpnessManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -75,9 +75,9 @@ SharpnessManipulator::~SharpnessManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 SharpnessManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	SharpnessManipulatorSettings* new_settings = dynamic_cast<SharpnessManipulatorSettings*>(set);
 
@@ -95,7 +95,7 @@ SharpnessManipulator::ManipulateBitmap(
 		target_bitmap = original;
 	} else {
 		source_bitmap = original;
-		target_bitmap = new BBitmap(original->Bounds(), B_RGB32, FALSE);
+		target_bitmap = new FlexBitmap(original->Bounds(), B_RGB32, FALSE);
 	}
 
 	current_resolution = 1;
@@ -104,7 +104,7 @@ SharpnessManipulator::ManipulateBitmap(
 
 	delete blurred_image;
 	blurred_image = DuplicateBitmap(source_bitmap, 0);
-	ipLibrary->gaussian_blur(blurred_image, BLUR_AMOUNT);
+	ipLibrary->gaussian_blur(blurred_image->Bitmap(), BLUR_AMOUNT);
 //	CalculateLuminanceImage(source_bitmap);
 
 	start_threads();
@@ -318,7 +318,7 @@ SharpnessManipulator::thread_function(int32 thread_number)
 
 
 void
-SharpnessManipulator::SetPreviewBitmap(BBitmap* bm)
+SharpnessManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (preview_bitmap != bm) {
 		delete copy_of_the_preview_bitmap;
@@ -328,7 +328,7 @@ SharpnessManipulator::SetPreviewBitmap(BBitmap* bm)
 			preview_bitmap = bm;
 			copy_of_the_preview_bitmap = DuplicateBitmap(bm, 0);
 			blurred_image = DuplicateBitmap(preview_bitmap, 0);
-			ipLibrary->gaussian_blur(blurred_image, settings.blur_size, processor_count);
+			ipLibrary->gaussian_blur(blurred_image->Bitmap(), settings.blur_size, processor_count);
 		} else {
 			preview_bitmap = NULL;
 			copy_of_the_preview_bitmap = NULL;
@@ -402,7 +402,7 @@ SharpnessManipulator::ChangeSettings(ManipulatorSettings* s)
 			int32 bits_length = blurred_image->BitsLength();
 
 			memcpy(d_bits, s_bits, bits_length);
-			ipLibrary->gaussian_blur(blurred_image, new_settings->blur_size, processor_count);
+			ipLibrary->gaussian_blur(blurred_image->Bitmap(), new_settings->blur_size, processor_count);
 		}
 
 		settings = *new_settings;

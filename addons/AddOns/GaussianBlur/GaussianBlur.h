@@ -9,6 +9,8 @@
 #ifndef THRESHOLD_H
 #define THRESHOLD_H
 
+
+#include "FlexBitmap.h"
 #include "ManipulatorSettings.h"
 #include "WindowGUIManipulator.h"
 
@@ -49,8 +51,8 @@ public:
 class GaussianBlurManipulatorView;
 
 class GaussianBlurManipulator : public WindowGUIManipulator {
-		BBitmap*	preview_bitmap;
-		BBitmap*	copy_of_the_preview_bitmap;
+		FlexBitmap*	preview_bitmap;
+		FlexBitmap*	copy_of_the_preview_bitmap;
 		BBitmap*	selection_bitmap;
 
 		int32		lowest_available_quality;
@@ -71,20 +73,20 @@ class GaussianBlurManipulator : public WindowGUIManipulator {
 
 		Selection*	selection;
 
-		BBitmap*	source_bitmap;
-		BBitmap*	target_bitmap;
+		FlexBitmap*	source_bitmap;
+		FlexBitmap*	target_bitmap;
 		BStatusBar*	progress_bar;
 
 		int32		processor_count;
 
 public:
-					GaussianBlurManipulator(BBitmap*);
+					GaussianBlurManipulator(FlexBitmap*);
 					~GaussianBlurManipulator();
 
 		int32		PreviewBitmap(bool full_quality = FALSE, BRegion* = NULL);
-		BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*, BStatusBar*);
+		FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*, BStatusBar*);
 		void		Reset();
-		void		SetPreviewBitmap(BBitmap*);
+		void		SetPreviewBitmap(FlexBitmap*);
 		const char*	ReturnHelpString();
 		const char*	ReturnName();
 

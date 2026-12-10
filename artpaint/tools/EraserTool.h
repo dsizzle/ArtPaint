@@ -11,7 +11,9 @@
 #ifndef ERASER_TOOL_H
 #define ERASER_TOOL_H
 
+
 #include "DrawingTool.h"
+#include "FlexBitmap.h"
 
 
 class BCheckBox;

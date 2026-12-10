@@ -166,7 +166,7 @@ ThresholdView::SetValue(int32 value)
 
 
 void
-ThresholdView::SetBitmap(BBitmap* bitmap)
+ThresholdView::SetBitmap(FlexBitmap* bitmap)
 {
 	analyzedBitmap = bitmap;
 	CalculateHistogram();

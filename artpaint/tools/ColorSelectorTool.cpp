@@ -292,13 +292,13 @@ ToolScript*
 ColorSelectorTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint view_point)
 {
 	BWindow* window = view->Window();
-	BBitmap* bitmap;
+	FlexBitmap* bitmap;
 
 	if (window != NULL) {
 		if (fToolSettings.mode == 0)
 			bitmap = view->ReturnImage()->ReturnActiveBitmap();
 		else
-			bitmap = view->ReturnImage()->ReturnRenderedImage();
+			bitmap = new FlexBitmap(view->ReturnImage()->ReturnRenderedImage());
 
 		BitmapDrawer* drawer = new BitmapDrawer(bitmap);
 

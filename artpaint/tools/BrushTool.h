@@ -11,7 +11,9 @@
 #ifndef BRUSH_TOOL_H
 #define BRUSH_TOOL_H
 
+
 #include "DrawingTool.h"
+#include "FlexBitmap.h"
 
 
 class Brush;

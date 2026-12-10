@@ -45,14 +45,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new ReducerManipulator(bm);
 }
 
 
-ReducerManipulator::ReducerManipulator(BBitmap* bm)
+ReducerManipulator::ReducerManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -74,9 +74,9 @@ ReducerManipulator::~ReducerManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 ReducerManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	ReducerManipulatorSettings* new_settings = cast_as(set, ReducerManipulatorSettings);
 
@@ -86,7 +86,7 @@ ReducerManipulator::ManipulateBitmap(
 	if (original == NULL)
 		return NULL;
 
-	BBitmap *source_bitmap, *target_bitmap;
+	FlexBitmap *source_bitmap, *target_bitmap;
 
 	if (original == preview_bitmap) {
 		if (*new_settings == previous_settings)
@@ -96,7 +96,7 @@ ReducerManipulator::ManipulateBitmap(
 		target_bitmap = original;
 	} else {
 		source_bitmap = original;
-		target_bitmap = new BBitmap(original->Bounds(), B_RGB32, FALSE);
+		target_bitmap = new FlexBitmap(original->Bounds(), B_RGB32, FALSE);
 	}
 
 	BScreen screen;
@@ -104,7 +104,7 @@ ReducerManipulator::ManipulateBitmap(
 	if (new_settings->palette_mode == BEOS_PALETTE)
 		palette = screen.ColorMap()->color_list;
 	else if (new_settings->palette_mode == GLA_PALETTE)
-		palette = gla_palette(source_bitmap, new_settings->palette_size);
+		palette = gla_palette(source_bitmap->Bitmap(), new_settings->palette_size);
 	else
 		palette = NULL;
 
@@ -128,7 +128,7 @@ ReducerManipulator::PreviewBitmap(bool full_quality, BRegion* updated_region)
 
 	updated_region->Set(preview_bitmap->Bounds());
 
-	BBitmap *source_bitmap, *target_bitmap;
+	FlexBitmap *source_bitmap, *target_bitmap;
 	target_bitmap = preview_bitmap;
 	source_bitmap = copy_of_the_preview_bitmap;
 
@@ -137,7 +137,7 @@ ReducerManipulator::PreviewBitmap(bool full_quality, BRegion* updated_region)
 	if (previous_settings.palette_mode == BEOS_PALETTE)
 		palette = screen.ColorMap()->color_list;
 	else if (previous_settings.palette_mode == GLA_PALETTE)
-		palette = gla_palette(source_bitmap, previous_settings.palette_size);
+		palette = gla_palette(source_bitmap->Bitmap(), previous_settings.palette_size);
 	else
 		palette = NULL;
 
@@ -151,7 +151,7 @@ ReducerManipulator::PreviewBitmap(bool full_quality, BRegion* updated_region)
 
 
 void
-ReducerManipulator::SetPreviewBitmap(BBitmap* bm)
+ReducerManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (preview_bitmap != bm) {
 		delete copy_of_the_preview_bitmap;
@@ -225,17 +225,17 @@ ReducerManipulator::ReturnHelpString()
 
 void
 ReducerManipulator::do_dither(
-	BBitmap* source, BBitmap* target, const rgb_color* palette, int palette_size, int32 dither_mode)
+	FlexBitmap* source, FlexBitmap* target, const rgb_color* palette, int palette_size, int32 dither_mode)
 {
 	BBitmap* reduced_map;
 	if (settings.dither_mode == NO_DITHER)
-		reduced_map = nearest_color_mapper(source, palette, palette_size);
+		reduced_map = nearest_color_mapper(source->Bitmap(), palette, palette_size);
 	else if (settings.dither_mode == PRESERVE_SOLIDS_DITHER)
-		reduced_map = preserve_solids_fs_color_mapper(source, palette, palette_size);
+		reduced_map = preserve_solids_fs_color_mapper(source->Bitmap(), palette, palette_size);
 	else if (settings.dither_mode == N_CANDIDATE_DITHER)
-		reduced_map = n_candidate_color_mapper(source, palette, palette_size, 2);
+		reduced_map = n_candidate_color_mapper(source->Bitmap(), palette, palette_size, 2);
 	else
-		reduced_map = floyd_steinberg_edd_color_mapper(source, palette, palette_size);
+		reduced_map = floyd_steinberg_edd_color_mapper(source->Bitmap(), palette, palette_size);
 
 	uint8* reduced_bits = (uint8*)reduced_map->Bits();
 	uint32 reduced_bpr = reduced_map->BytesPerRow();

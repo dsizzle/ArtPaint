@@ -9,6 +9,8 @@
 #ifndef COLOR_BALANCE_H
 #define COLOR_BALANCE_H
 
+
+#include "FlexBitmap.h"
 #include "ManipulatorSettings.h"
 #include "WindowGUIManipulator.h"
 
@@ -55,8 +57,8 @@ class ColorBalanceManipulatorView;
 
 
 class ColorBalanceManipulator : public WindowGUIManipulator {
-		BBitmap* preview_bitmap;
-		BBitmap* copy_of_the_preview_bitmap;
+		FlexBitmap* preview_bitmap;
+		FlexBitmap* copy_of_the_preview_bitmap;
 
 
 		ColorBalanceManipulatorSettings	settings;
@@ -70,13 +72,13 @@ class ColorBalanceManipulator : public WindowGUIManipulator {
 		Selection*	selection;
 
 public:
-			ColorBalanceManipulator(BBitmap*);
+			ColorBalanceManipulator(FlexBitmap*);
 			~ColorBalanceManipulator();
 
 	int32		PreviewBitmap(bool full_quality = FALSE, BRegion* = NULL);
-	BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*, BStatusBar*);
+	FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*, BStatusBar*);
 	void		Reset();
-	void		SetPreviewBitmap(BBitmap*);
+	void		SetPreviewBitmap(FlexBitmap*);
 	const char*	ReturnHelpString();
 	const char*	ReturnName();
 

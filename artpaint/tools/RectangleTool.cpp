@@ -74,19 +74,19 @@ RectangleTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint vie
 	if (the_script == NULL) {
 		return NULL;
 	}
-	BBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
+	FlexBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
 	if (buffer == NULL) {
 		delete the_script;
 
 		return NULL;
 	}
-	BBitmap* srcBuffer = new (std::nothrow) BBitmap(buffer);
+	FlexBitmap* srcBuffer = new (std::nothrow) FlexBitmap(buffer);
 	if (srcBuffer == NULL) {
 		delete the_script;
 
 		return NULL;
 	}
-	BBitmap* tmpBuffer = new (std::nothrow) BBitmap(buffer);
+	FlexBitmap* tmpBuffer = new (std::nothrow) FlexBitmap(buffer);
 	if (tmpBuffer == NULL) {
 		delete the_script;
 		delete srcBuffer;
@@ -97,7 +97,7 @@ RectangleTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint vie
 	clear_color.bytes[3] = 0x00;
 	tmp_draw_color.word = 0xFFFFFFFF;
 
-	BitmapUtilities::ClearBitmap(tmpBuffer, clear_color.word);
+	BitmapUtilities::ClearBitmap(tmpBuffer->Bitmap(), clear_color.word);
 	Selection* selection = view->GetSelection();
 
 	bool draw_rectangle = true;
@@ -176,7 +176,7 @@ RectangleTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint vie
 
 			BRect updated_rect = old_rect.InsetByCopy(-2, -2);
 
-			BitmapUtilities::ClearBitmap(tmpBuffer, clear_color.word, &updated_rect);
+			BitmapUtilities::ClearBitmap(tmpBuffer->Bitmap(), clear_color.word, &updated_rect);
 
 			int32 max_half_width = min_c(half_width, bitmap_rect.Width() / 2.);
 			int32 max_half_height = min_c(half_width, bitmap_rect.Height() / 2.);
@@ -211,7 +211,7 @@ RectangleTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint vie
 
 			buffer->Lock();
 			BitmapUtilities::CompositeBitmapOnSource(
-				buffer, srcBuffer, tmpBuffer, updated_rect, src_over_fixed, RGBColorToBGRA(c));
+				buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), updated_rect, src_over_fixed, RGBColorToBGRA(c));
 			buffer->Unlock();
 
 			imageUpdater->AddRect(updated_rect);
@@ -291,7 +291,7 @@ RectangleTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint vie
 					// Here we should rotate the polygon
 					window->Lock();
 					if (new_angle != prev_angle) {
-						BitmapUtilities::ClearBitmap(tmpBuffer, clear_color.word);
+						BitmapUtilities::ClearBitmap(tmpBuffer->Bitmap(), clear_color.word);
 
 						outerPoly->RotateAboutCenter(new_angle - prev_angle);
 						innerPoly->RotateAboutCenter(new_angle - prev_angle);
@@ -306,7 +306,7 @@ RectangleTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint vie
 
 						buffer->Lock();
 						BitmapUtilities::CompositeBitmapOnSource(
-							buffer, srcBuffer, tmpBuffer, updated_rect, src_over_fixed, RGBColorToBGRA(c));
+							buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), updated_rect, src_over_fixed, RGBColorToBGRA(c));
 						buffer->Unlock();
 
 						imageUpdater->AddRect(updated_rect);
@@ -372,20 +372,20 @@ RectangleTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint vie
 						innerPoly->GetPointList(), tmp_draw_color.word, fill, anti_a, selection,
 						dst_out_fixed);
 					BitmapUtilities::CompositeBitmapOnSource(
-						buffer, srcBuffer, tmpBuffer,
+						buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(),
 						outerPoly->BoundingBox().InsetByCopy(-half_width, -half_width),
 						src_over_fixed, RGBColorToBGRA(c));
 				} else {
 					drawer->DrawRectanglePolygon(
 						poly->GetPointList(), tmp_draw_color.word, fill, anti_a, selection);
 					BitmapUtilities::CompositeBitmapOnSource(
-						buffer, srcBuffer, tmpBuffer, poly->BoundingBox().InsetByCopy(-width, -width),
+						buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), poly->BoundingBox().InsetByCopy(-width, -width),
 						src_over_fixed, RGBColorToBGRA(c));
 				}
 			} else {
 				drawer->DrawRectanglePolygon(corners, tmp_draw_color.word, fill, anti_a, selection);
 				BitmapUtilities::CompositeBitmapOnSource(
-					buffer, srcBuffer, tmpBuffer, poly->BoundingBox().InsetByCopy(-half_width, -half_width),
+					buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), poly->BoundingBox().InsetByCopy(-half_width, -half_width),
 					src_over_fixed, RGBColorToBGRA(c));
 			}
 		}

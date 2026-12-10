@@ -27,6 +27,7 @@
 #include <new>
 #include <stdlib.h>
 #include <string.h>
+#include <iostream>
 
 
 #undef B_TRANSLATION_CONTEXT
@@ -36,7 +37,7 @@
 using ArtPaint::Interface::NumberControl;
 
 
-TranslationManipulator::TranslationManipulator(BBitmap* bm)
+TranslationManipulator::TranslationManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	copy_of_the_preview_bitmap(NULL),
@@ -105,9 +106,9 @@ TranslationManipulator::MouseDown(BPoint point, uint32, BView*, bool first)
 }
 
 
-BBitmap*
+FlexBitmap*
 TranslationManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	TranslationManipulatorSettings* new_settings = cast_as(set, TranslationManipulatorSettings);
 
@@ -130,16 +131,16 @@ TranslationManipulator::ManipulateBitmap(
 	if ((new_settings->x_translation == 0) && (new_settings->y_translation == 0))
 		return NULL;
 
-	BBitmap* new_bitmap;
+	FlexBitmap* new_bitmap;
 	if (original != preview_bitmap) {
 		original->Lock();
 		BRect bitmap_frame = original->Bounds();
-		new_bitmap = new BBitmap(bitmap_frame, B_RGB_32_BIT);
+		new_bitmap = new FlexBitmap(bitmap_frame, B_RGBA32);
 		original->Unlock();
 		if (new_bitmap->IsValid() == FALSE)
 			throw std::bad_alloc();
 	} else {
-		new_bitmap = original;
+		new_bitmap = new FlexBitmap(original);
 		original = copy_of_the_preview_bitmap;
 	}
 
@@ -153,10 +154,10 @@ TranslationManipulator::ManipulateBitmap(
 	new_bitmap->Lock();
 	original->Lock();
 	// This function assumes that the both bitmaps are of same size.
-	uint32* target_bits = (uint32*)new_bitmap->Bits();
-	uint32* source_bits = (uint32*)original->Bits();
-	uint32 target_bpr = new_bitmap->BytesPerRow() / 4;
-	uint32 source_bpr = original->BytesPerRow() / 4;
+	uint32* target_bits = (uint32*)new_bitmap->RawBits();
+	uint32* source_bits = (uint32*)original->RawBits();
+	uint32 target_bpr = new_bitmap->RawBytesPerRow() / new_bitmap->BytesPerPixel();
+	uint32 source_bpr = original->RawBytesPerRow() / original->BytesPerPixel();
 	int32 width = (int32)min_c(new_bitmap->Bounds().Width() + 1, original->Bounds().Width() + 1);
 	int32 height = (int32)min_c(new_bitmap->Bounds().Height() + 1, original->Bounds().Height() + 1);
 
@@ -165,6 +166,13 @@ TranslationManipulator::ManipulateBitmap(
 	int32 x_translation_local = ((int32)new_settings->x_translation);
 	int32 y_translation_local = ((int32)new_settings->y_translation);
 	if (selection == NULL || selection->IsEmpty()) {
+		//BRect rawBounds = new_bitmap->RawBounds();
+		new_bitmap->ResizeBy(abs(x_translation_local), 
+			abs(y_translation_local));
+		new_bitmap->SetViewBounds(original->Bounds());
+		target_bpr = new_bitmap->RawBytesPerRow() / new_bitmap->BytesPerPixel();
+		target_bits = (uint32*)new_bitmap->RawBits();
+		BPoint src_offset = original->Offset();
 		// First clear the target bitmap. Here the clearing of the whole bitmap is not usually
 		// necessary. Actually this loop combined with the next should only set each pixel in the
 		// bitmap exactly once.
@@ -174,18 +182,33 @@ TranslationManipulator::ManipulateBitmap(
 		}
 		// Copy only the points that are within the intersection of
 		// original_bitmap->Bounds() and
-		// original_bitmap->Bounds().OffsetBy(x_translation,y_translation)
+		// original_bitmap->Bounds().OffsetBy(x_translation,y_translation)	
+		int32 x_offset = 0;
+		int32 y_offset = 0;
+		
+		if (x_translation_local < 0) {
+			x_offset = x_translation_local;
+			x_translation_local = 0;
+		}
+		if (y_translation_local < 0) {
+			y_offset = y_translation_local;
+			y_translation_local = 0;
+		}
+		
 		int32 target_x_offset = max_c(0, x_translation_local);
 		int32 target_y_offset = max_c(0, y_translation_local);
 		int32 source_x_offset = max_c(0, -x_translation_local);
 		int32 source_y_offset = max_c(0, -y_translation_local);
-
-		for (int32 y = 0; y < height - abs(y_translation_local); y++) {
-			for (int32 x = 0; x < width - abs(x_translation_local); x++) {
+		
+		for (int32 y = 0; y < height; y++) {
+			for (int32 x = 0; x < width; x++) {
 				*(target_bits + x + target_x_offset + (y + target_y_offset) * target_bpr)
 					= *(source_bits + x + source_x_offset + (y + source_y_offset) * source_bpr);
 			}
 		}
+		
+		new_bitmap->SetOffset(max_c(0, src_offset.x - x_offset), 
+			max_c(0, src_offset.y - y_offset));
 	} else {
 		// First reset the picture
 		for (int32 y = 0; y < height; y++) {
@@ -356,29 +379,34 @@ TranslationManipulator::PreviewBitmap(bool full_quality, BRegion* updated_region
 		union color_conversion background;
 		// Transparent background.
 		background.bytes[0] = 0xFF;
-		background.bytes[1] = 0xFF;
+		background.bytes[1] = 0x7F;
 		background.bytes[2] = 0xFF;
-		background.bytes[3] = 0x00;
+		background.bytes[3] = 0x7F;
 
 		// This function assumes that the both bitmaps are of same size.
-		uint32* target_bits = (uint32*)preview_bitmap->Bits();
-		uint32* source_bits = (uint32*)copy_of_the_preview_bitmap->Bits();
-		uint32 target_bpr = preview_bitmap->BytesPerRow() / 4;
-		uint32 source_bpr = copy_of_the_preview_bitmap->BytesPerRow() / 4;
-
-		int32 width = (int32)min_c(
-			preview_bitmap->Bounds().Width() + 1, copy_of_the_preview_bitmap->Bounds().Width() + 1);
-		int32 height = (int32)min_c(preview_bitmap->Bounds().Height() + 1,
-			copy_of_the_preview_bitmap->Bounds().Height() + 1);
+		uint32* target_bits = (uint32*)preview_bitmap->RawBits();
+		uint32* source_bits = (uint32*)copy_of_the_preview_bitmap->RawBits();
+		uint32 target_bpr = preview_bitmap->RawBytesPerRow() / preview_bitmap->BytesPerPixel();
+		uint32 source_bpr = copy_of_the_preview_bitmap->RawBytesPerRow() / 
+			copy_of_the_preview_bitmap->BytesPerPixel();
+		//BPoint src_offset = copy_of_the_preview_bitmap->Offset();
+		//BPoint tgt_offset = preview_bitmap->Offset();
+		
+		int32 width = (int32)min_c(preview_bitmap->RawBounds().Width() + 1, 
+			copy_of_the_preview_bitmap->RawBounds().Width() + 1);
+		int32 height = (int32)min_c(preview_bitmap->RawBounds().Height() + 1,
+			copy_of_the_preview_bitmap->RawBounds().Height() + 1);
 
 		// We have to copy translations so that we do translation for all pixels
 		// with the same values
-		int32 x_translation_local = ((int32)settings->x_translation) / last_calculated_resolution
-			* last_calculated_resolution;
-		int32 y_translation_local = ((int32)settings->y_translation) / last_calculated_resolution
-			* last_calculated_resolution;
+		int32 x_translation_local = (int32)(settings->x_translation / last_calculated_resolution
+			* last_calculated_resolution);
+		int32 y_translation_local = (int32)(settings->y_translation / last_calculated_resolution
+			* last_calculated_resolution);
 
 		if (selection == NULL || selection->IsEmpty() == true) {
+			//std::cout << x_translation_local << " + " << y_translation_local << std::endl;
+			 
 			// First clear the target bitmap.
 			BRegion to_be_cleared;
 			to_be_cleared.Set(uncleared_rect);
@@ -386,7 +414,7 @@ TranslationManipulator::PreviewBitmap(bool full_quality, BRegion* updated_region
 			uncleared_rect.top = 0;
 			uncleared_rect.right = width;
 			uncleared_rect.bottom = height;
-			uncleared_rect.OffsetBy(x_translation_local, y_translation_local);
+			//uncleared_rect.OffsetBy(x_translation_local, y_translation_local);
 			uncleared_rect.InsetBy(-10, -10);
 			to_be_cleared.Exclude(uncleared_rect);
 			for (int32 i = 0; i < to_be_cleared.CountRects(); i++) {
@@ -407,23 +435,46 @@ TranslationManipulator::PreviewBitmap(bool full_quality, BRegion* updated_region
 					}
 				}
 			}
-			// Copy only the points that are within the intersection of
-			// original_bitmap->Bounds() and
-			// original_bitmap->Bounds().OffsetBy(x_translation,y_translation)
+			
 			int32 target_x_offset = max_c(0, x_translation_local);
 			int32 target_y_offset = max_c(0, y_translation_local);
 			int32 source_x_offset = max_c(0, -x_translation_local);
 			int32 source_y_offset = max_c(0, -y_translation_local);
 
-			for (int32 y = 0; y < height - abs(y_translation_local);
+		/*	
+			std::cout << "source_x_offset " << source_x_offset << " : ";
+			std::cout << "source_y_offset " << source_y_offset << std::endl;
+			std::cout << "target_x_offset " << target_x_offset << " : ";
+			std::cout << "target_y_offset " << target_y_offset << std::endl;
+			
+			//std::cout << "x_pos " << x_pos << " ypos " << y_pos << std::endl;
+			std::cout << "src_offset " << src_offset.x << ", " << src_offset.y << std::endl;
+			std::cout << "tgt offset " << tgt_offset.x << ", " << tgt_offset.y << std::endl;
+			
+			std::cout << "width " << width << " height " << height << std::endl;
+		*/	
+			for (int32 y = 0; y < height; // - abs(y_translation_local);
 				y += last_calculated_resolution) {
-				for (int32 x = 0; x < width - abs(x_translation_local);
+				if (y + target_y_offset < 0 || y + target_y_offset >= height)
+					continue;
+				for (int32 x = 0; x < width; // - abs(x_translation_local);
 					x += last_calculated_resolution) {
+					if (x + target_x_offset < 0 || x + target_x_offset > width)
+						continue;
+					uint32 pixel = 0xff7f7fff;
+					if (x + source_x_offset >= 0 && 
+						y + source_y_offset >= 0 && 
+						x + source_x_offset <= width && 
+						y + source_y_offset < height)
+						pixel = *(source_bits + x + source_x_offset + (y + source_y_offset) * source_bpr);
 					*(target_bits + x + target_x_offset + (y + target_y_offset) * target_bpr)
-						= *(source_bits + x + source_x_offset + (y + source_y_offset) * source_bpr);
+						= pixel;
 				}
 			}
-
+			
+			//preview_bitmap->SetOffset(max_c(0, src_offset.x - x_translation_local), 
+			//	max_c(0, src_offset.y - y_translation_local));
+			
 			updated_region->Set(uncleared_rect);
 			updated_region->Include(&to_be_cleared);
 		} else {
@@ -547,7 +598,7 @@ TranslationManipulator::Reset()
 
 
 void
-TranslationManipulator::SetPreviewBitmap(BBitmap* bm)
+TranslationManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	delete copy_of_the_preview_bitmap;
 	preview_bitmap = bm;
@@ -559,7 +610,7 @@ TranslationManipulator::SetPreviewBitmap(BBitmap* bm)
 	if (preview_bitmap != NULL) {
 		double speed = GetSystemClockSpeed() / 1000;
 
-		BRect bounds = preview_bitmap->Bounds();
+		BRect bounds = preview_bitmap->RawBounds();
 		float num_pixels = (bounds.Width() + 1) * (bounds.Height() + 1);
 		lowest_available_quality = 1;
 

@@ -9,6 +9,8 @@
 #ifndef	FREE_TRANSFORM_MANIPULATOR_H
 #define	FREE_TRANSFORM_MANIPULATOR_H
 
+
+#include "FlexBitmap.h"
 #include "ManipulatorSettings.h"
 #include "WindowGUIManipulator.h"
 
@@ -77,11 +79,11 @@ public:
 
 
 class FreeTransformManipulator : public WindowGUIManipulator {
-		BBitmap*	ManipulateBitmap(BBitmap* b, BStatusBar* stb)
+		FlexBitmap*	ManipulateBitmap(FlexBitmap* b, BStatusBar* stb)
 						{ return WindowGUIManipulator::ManipulateBitmap(b, stb); };
 
-		BBitmap*	preview_bitmap;
-		BBitmap	*	copy_of_the_preview_bitmap;
+		FlexBitmap*	preview_bitmap;
+		FlexBitmap	*	copy_of_the_preview_bitmap;
 
 		FreeTransformManipulatorView*		configuration_view;
 		FreeTransformManipulatorSettings	settings;
@@ -92,10 +94,10 @@ class FreeTransformManipulator : public WindowGUIManipulator {
 		Selection*	selection;
 
 public:
-					FreeTransformManipulator(BBitmap*);
+					FreeTransformManipulator(FlexBitmap*);
 					~FreeTransformManipulator();
 
-		BBitmap*		ManipulateBitmap(ManipulatorSettings*, BBitmap* original,
+		FlexBitmap*		ManipulateBitmap(ManipulatorSettings*, FlexBitmap* original,
 							BStatusBar*);
 		int32			PreviewBitmap(bool, BRegion* =NULL);
 
@@ -104,7 +106,7 @@ public:
 
 		BView*			MakeConfigurationView(const BMessenger& target);
 		void			Reset();
-		void			SetPreviewBitmap(BBitmap*);
+		void			SetPreviewBitmap(FlexBitmap*);
 
 		const char*		ReturnHelpString();
 		const char*		ReturnName();

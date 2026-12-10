@@ -55,7 +55,7 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	// Here create a view-manipulator. The class should inherit
 	// from the WindowGuiManipulator base-class. It will be deleted
@@ -64,7 +64,7 @@ instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
 }
 
 
-InterferenceManipulator::InterferenceManipulator(BBitmap* bm, ManipulatorInformer* i)
+InterferenceManipulator::InterferenceManipulator(FlexBitmap* bm, ManipulatorInformer* i)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -96,9 +96,9 @@ InterferenceManipulator::~InterferenceManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 InterferenceManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	InterferenceManipulatorSettings* new_settings
 		= dynamic_cast<InterferenceManipulatorSettings*>(set);
@@ -146,7 +146,7 @@ InterferenceManipulator::MouseDown(BPoint point, uint32 buttons, BView*, bool fi
 
 
 void
-InterferenceManipulator::MakeInterference(BBitmap* target, InterferenceManipulatorSettings* set)
+InterferenceManipulator::MakeInterference(FlexBitmap* target, InterferenceManipulatorSettings* set)
 {
 	BStopWatch watch("Making an interference");
 	uint32* target_bits = (uint32*)target->Bits();
@@ -212,7 +212,7 @@ InterferenceManipulator::MakeInterference(BBitmap* target, InterferenceManipulat
 
 
 void
-InterferenceManipulator::SetPreviewBitmap(BBitmap* bm)
+InterferenceManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (preview_bitmap != bm) {
 		delete copy_of_the_preview_bitmap;

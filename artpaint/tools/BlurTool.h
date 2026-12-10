@@ -11,6 +11,8 @@
 #ifndef BLUR_TOOL_H
 #define BLUR_TOOL_H
 
+
+#include "FlexBitmap.h"
 #include "DrawingTool.h"
 
 

@@ -33,14 +33,14 @@ extern "C" {
 
 
 Manipulator*
-instantiate_add_on(BBitmap* bm, ManipulatorInformer* i)
+instantiate_add_on(FlexBitmap* bm, ManipulatorInformer* i)
 {
 	delete i;
 	return new ColorBalanceManipulator(bm);
 }
 
 
-ColorBalanceManipulator::ColorBalanceManipulator(BBitmap* bm)
+ColorBalanceManipulator::ColorBalanceManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -67,9 +67,9 @@ ColorBalanceManipulator::~ColorBalanceManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 ColorBalanceManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	ColorBalanceManipulatorSettings* new_settings
 		= dynamic_cast<ColorBalanceManipulatorSettings*>(set);
@@ -84,9 +84,9 @@ ColorBalanceManipulator::ManipulateBitmap(
 		&& (new_settings->blue_difference == 0))
 		return NULL;
 
-	BBitmap* source_bitmap;
-	BBitmap* target_bitmap;
-	BBitmap* new_bitmap = NULL;
+	FlexBitmap* source_bitmap;
+	FlexBitmap* target_bitmap;
+	FlexBitmap* new_bitmap = NULL;
 
 	if (original == preview_bitmap) {
 		target_bitmap = original;
@@ -217,7 +217,7 @@ ColorBalanceManipulator::PreviewBitmap(bool full_quality, BRegion* updated_regio
 
 
 void
-ColorBalanceManipulator::SetPreviewBitmap(BBitmap* bm)
+ColorBalanceManipulator::SetPreviewBitmap(FlexBitmap* bm)
 {
 	if (preview_bitmap != bm) {
 		delete copy_of_the_preview_bitmap;

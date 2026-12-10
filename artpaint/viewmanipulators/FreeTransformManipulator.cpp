@@ -35,7 +35,7 @@
 #define B_TRANSLATION_CONTEXT "FreeTransformManipulator"
 
 
-FreeTransformManipulator::FreeTransformManipulator(BBitmap* bm)
+FreeTransformManipulator::FreeTransformManipulator(FlexBitmap* bm)
 	:
 	WindowGUIManipulator(),
 	selection(NULL)
@@ -62,9 +62,9 @@ FreeTransformManipulator::~FreeTransformManipulator()
 }
 
 
-BBitmap*
+FlexBitmap*
 FreeTransformManipulator::ManipulateBitmap(
-	ManipulatorSettings* set, BBitmap* original, BStatusBar* status_bar)
+	ManipulatorSettings* set, FlexBitmap* original, BStatusBar* status_bar)
 {
 	// TODO: check what's the idea behind this
 	//
@@ -152,7 +152,7 @@ FreeTransformManipulator::Reset()
 
 
 void
-FreeTransformManipulator::SetPreviewBitmap(BBitmap* bitmap)
+FreeTransformManipulator::SetPreviewBitmap(FlexBitmap* bitmap)
 {
 	if ((bitmap == NULL) || (preview_bitmap == NULL)
 		|| (bitmap->Bounds() != preview_bitmap->Bounds())) {

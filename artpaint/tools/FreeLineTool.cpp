@@ -77,21 +77,21 @@ FreeLineTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 
 		return NULL;
 	}
-	BBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
+	FlexBitmap* buffer = view->ReturnImage()->ReturnActiveBitmap();
 	if (buffer == NULL) {
 		delete coordinate_reader;
 		delete the_script;
 
 		return NULL;
 	}
-	BBitmap* srcBuffer = new (std::nothrow) BBitmap(buffer);
+	FlexBitmap* srcBuffer = new (std::nothrow) FlexBitmap(buffer);
 	if (srcBuffer == NULL) {
 		delete coordinate_reader;
 		delete the_script;
 
 		return NULL;
 	}
-	BBitmap* tmpBuffer = new (std::nothrow) BBitmap(buffer);
+	FlexBitmap* tmpBuffer = new (std::nothrow) FlexBitmap(buffer);
 	if (tmpBuffer == NULL) {
 		delete coordinate_reader;
 		delete the_script;
@@ -102,7 +102,7 @@ FreeLineTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 	clear_color.word = 0xFFFFFFFF;
 	clear_color.bytes[3] = 0x00;
 
-	BitmapUtilities::ClearBitmap(tmpBuffer, clear_color.word);
+	BitmapUtilities::ClearBitmap(tmpBuffer->Bitmap(), clear_color.word);
 
 	Selection* selection = view->GetSelection();
 	BitmapDrawer* drawer = new (std::nothrow) BitmapDrawer(tmpBuffer);
@@ -152,7 +152,7 @@ FreeLineTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 
 	new_color_bgra.bytes[3] *= pressure;
 
-	brush->draw(tmpBuffer,
+	brush->draw(tmpBuffer->Bitmap(),
 		BPoint(prev_point.x - brush_width_per_2, prev_point.y - brush_height_per_2), selection);
 
 	// This makes sure that the view is updated even if just one point is drawn
@@ -163,7 +163,7 @@ FreeLineTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 
 	buffer->Lock();
 	BitmapUtilities::CompositeBitmapOnSource(
-		buffer, srcBuffer, tmpBuffer, updated_rect, src_over_fixed, new_color_bgra.word);
+		buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), updated_rect, src_over_fixed, new_color_bgra.word);
 	buffer->Unlock();
 
 	SetLastUpdatedRect(updated_rect);
@@ -175,9 +175,9 @@ FreeLineTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 	while (coordinate_reader->GetPoint(point) == B_OK) {
 		if (prev_point != point) {
 			the_script->AddPoint(point);
-			brush->draw(tmpBuffer,
+			brush->draw(tmpBuffer->Bitmap(),
 				BPoint(point.x - brush_width_per_2, point.y - brush_height_per_2), selection);
-			brush->draw_line(tmpBuffer, point, prev_point, selection);
+			brush->draw_line(tmpBuffer->Bitmap(), point, prev_point, selection);
 
 			updated_rect.left
 				= min_c(point.x - brush_width_per_2 - 1, prev_point.x - brush_width_per_2 - 1);
@@ -195,7 +195,7 @@ FreeLineTool::UseTool(ImageView* view, uint32 buttons, BPoint point, BPoint)
 
 			buffer->Lock();
 			BitmapUtilities::CompositeBitmapOnSource(
-				buffer, srcBuffer, tmpBuffer, updated_rect, src_over_fixed, new_color_bgra.word);
+				buffer->Bitmap(), srcBuffer->Bitmap(), tmpBuffer->Bitmap(), updated_rect, src_over_fixed, new_color_bgra.word);
 			buffer->Unlock();
 
 			prev_point = point;

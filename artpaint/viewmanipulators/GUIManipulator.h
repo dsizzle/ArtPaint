@@ -9,7 +9,10 @@
 #ifndef	GUI_MANIPULATOR_H
 #define	GUI_MANIPULATOR_H
 
+
+#include "FlexBitmap.h"
 #include "Manipulator.h"
+
 
 #include <Region.h>
 
@@ -35,17 +38,17 @@ enum draw_resolutions {
 
 class GUIManipulator : public Manipulator {
 protected:
-			BBitmap*	ManipulateBitmap(BBitmap* b, BStatusBar*) { return b; }
+			FlexBitmap*	ManipulateBitmap(FlexBitmap* b, BStatusBar*) { return b; }
 
 public:
 						GUIManipulator() : Manipulator() { fEnabled = true; }
 
 	virtual void		MouseDown(BPoint, uint32, BView*, bool) {}
 	virtual	int32		PreviewBitmap(bool full_quality = FALSE, BRegion* updated_region = NULL) = 0;
-	virtual	BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*, BStatusBar*) = 0;
+	virtual	FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*, BStatusBar*) = 0;
 	virtual	BRegion		Draw(BView*, float) { return BRegion(); }
 	virtual	void		Reset() = 0;
-	virtual	void		SetPreviewBitmap(BBitmap*) = 0;
+	virtual	void		SetPreviewBitmap(FlexBitmap*) = 0;
 	virtual	const void*	ManipulatorCursor() { return NULL; }
 	virtual	const char*	ReturnHelpString() = 0;
 

@@ -14,6 +14,8 @@
 #include <Region.h>
 
 
+#include "FlexBitmap.h"
+
 class BBitmap;
 class BFile;
 
@@ -100,9 +102,13 @@ public:
 
 			bool		SetImageSize();
 
+			Layer*		AddLayer(FlexBitmap*, Layer*, bool add_to_front,
+							float layer_transparency_coefficient = 1.0,
+							BRect* offset = NULL);
 			Layer*		AddLayer(BBitmap*, Layer*, bool add_to_front,
 							float layer_transparency_coefficient = 1.0,
 							BRect* offset = NULL);
+							
 			bool		ChangeActiveLayer(Layer*, int32);
 			bool		ChangeActiveLayer(int32);
 			bool		ChangeLayerPosition(Layer*, int32, int32);
@@ -116,8 +122,9 @@ public:
 			Layer*		ReturnUpperLayer(Layer*);
 			Layer*		ReturnLowerLayer(Layer*);
 
+			status_t	InsertLayer(FlexBitmap* layer_bitmap);
 			status_t	InsertLayer(BBitmap* layer_bitmap = NULL);
-
+			
 			BList*		LayerList() { return layer_list; }
 
 			void		UpdateImageStructure(UndoEvent*);
@@ -126,7 +133,7 @@ public:
 
 			BBitmap*	ReturnThumbnailImage();
 			BBitmap*	ReturnRenderedImage();
-			BBitmap*	ReturnActiveBitmap();
+			FlexBitmap*	ReturnActiveBitmap();
 			Layer*		ReturnActiveLayer() {
 							return (Layer*)layer_list->ItemAt(current_layer_index);
 						}

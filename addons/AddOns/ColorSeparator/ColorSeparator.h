@@ -9,6 +9,7 @@
 #ifndef BRIGHTNESS_H
 #define BRIGHTNESS_H
 
+#include "FlexBitmap.h"
 #include "ManipulatorSettings.h"
 #include "WindowGUIManipulator.h"
 
@@ -53,29 +54,29 @@ public:
 class ColorSeparatorManipulatorView;
 
 class ColorSeparatorManipulator : public WindowGUIManipulator {
-	BBitmap* 	preview_bitmap;
-	BBitmap* 	copy_of_the_preview_bitmap;
+	FlexBitmap* 	preview_bitmap;
+	FlexBitmap* 	copy_of_the_preview_bitmap;
 
 	ColorSeparatorManipulatorSettings	settings;
 	ColorSeparatorManipulatorSettings	previous_settings;
 
 	ColorSeparatorManipulatorView*		config_view;
 
-	BBitmap* 	source_bitmap;
-	BBitmap* 	target_bitmap;
+	FlexBitmap* 	source_bitmap;
+	FlexBitmap* 	target_bitmap;
 
 	void		separate_colors();
 
 	Selection*	selection;
 
 public:
-				ColorSeparatorManipulator(BBitmap*);
+				ColorSeparatorManipulator(FlexBitmap*);
 				~ColorSeparatorManipulator();
 
 	int32		PreviewBitmap(bool full_quality = FALSE, BRegion* = NULL);
-	BBitmap*	ManipulateBitmap(ManipulatorSettings*, BBitmap*, BStatusBar*);
+	FlexBitmap*	ManipulateBitmap(ManipulatorSettings*, FlexBitmap*, BStatusBar*);
 	void		Reset();
-	void		SetPreviewBitmap(BBitmap*);
+	void		SetPreviewBitmap(FlexBitmap*);
 	const char*	ReturnHelpString();
 	const char*	ReturnName();
 

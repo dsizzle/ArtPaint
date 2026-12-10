@@ -9,16 +9,19 @@
 #ifndef MARBLE_H
 #define MARBLE_H
 
+
+#include "FlexBitmap.h"
 #include "Manipulator.h"
+
 
 class ManipulatorInformer;
 
 class MarbleManipulator : public Manipulator {
-		BBitmap*	source_bitmap;
-		BBitmap*	target_bitmap;
+		FlexBitmap*	source_bitmap;
+		FlexBitmap*	target_bitmap;
 		BStatusBar*	progress_bar;
 
-		BBitmap*	spare_copy_bitmap;
+		FlexBitmap*	spare_copy_bitmap;
 
 		ManipulatorInformer	*informer;
 
@@ -33,7 +36,7 @@ public:
 					MarbleManipulator(ManipulatorInformer*);
 					~MarbleManipulator();
 
-		BBitmap*	ManipulateBitmap(BBitmap*, BStatusBar*);
+		FlexBitmap*	ManipulateBitmap(FlexBitmap*, BStatusBar*);
 		const char*	ReturnHelpString();
 		const char*	ReturnName();
 		void		SetSelection(Selection* new_selection)
